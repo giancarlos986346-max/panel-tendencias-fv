@@ -207,6 +207,37 @@ td.n,th.n{text-align:right}
 .alv-bar{display:inline-block;height:7px;border-radius:2px;vertical-align:middle;margin-right:6px}
 #alv-detail td.alv-pt{white-space:normal;min-width:220px;color:var(--ink2)}
 #alv-detail .table-scroll-sm{overflow:auto}
+/* desglose de RAM por SOC en el perfil del alluvial */
+#alv-detail .tools{gap:4px}
+#alv-detail .tools button[aria-pressed="true"]{background:var(--soft);color:var(--accent)}
+.alv-dctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 10px}
+.alv-dctl input[type=search]{flex:1 1 200px;max-width:280px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px 9px;font-size:12.5px}
+.alv-dseg{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.alv-dseg button{border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:6px;padding:4px 9px;font-size:11.5px;cursor:pointer}
+.alv-dseg button:first-of-type{margin-left:4px}
+.alv-dseg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.alv-dinfo{font-size:12px;color:var(--muted);margin-left:auto}
+#alv-detail tr.alv-grow{cursor:pointer}
+#alv-detail tr.alv-grow.open>td{background:var(--soft);font-weight:600}
+.alv-exp{border:0;background:none;color:var(--muted);padding:0 6px 0 0;margin:0;vertical-align:-1px;display:inline-grid;place-items:center;cursor:pointer}
+.alv-exp svg{transition:transform .15s}
+.alv-exp[aria-expanded="true"] svg{transform:rotate(90deg);color:var(--accent)}
+#alv-detail tr.alv-subrow>td{padding:2px 10px 10px 26px;background:var(--soft)}
+#alv-detail tr.alv-subrow:hover>td{background:var(--soft)}
+.alv-sub table{width:100%;border-collapse:collapse;font-size:12px;background:var(--panel);border:1px solid var(--line)}
+.alv-sub th{position:static;background:var(--panel);font-weight:600}
+.alv-sub td,.alv-sub th{padding:5px 10px}
+.alv-sub tr:hover td{background:var(--soft)}
+.alv-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--line);color:var(--ink2);background:var(--soft);white-space:nowrap;margin:1px 4px 1px 0}
+.alv-tag.ser{color:#DC2626;border-color:rgba(220,38,38,.35);background:rgba(220,38,38,.08)}
+.alv-tag.nol{color:#B45309;border-color:rgba(217,119,6,.4);background:rgba(217,119,6,.08)}
+[data-theme="dark"] .alv-tag.ser{color:#F87171}
+[data-theme="dark"] .alv-tag.nol{color:#FBBF24}
+.alv-subnote{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+.alv-more{border:0;background:none;color:var(--accent);font-size:12px;padding:6px 2px 0;cursor:pointer}
+.alv-more em{font-style:italic}
+.alv-more span{color:var(--muted);margin-left:6px}
+.alv-more:hover em{text-decoration:underline}
 
 /* ---------- Consultas MedDRA ---------- */
 :root{--lv1:#7C3AED;--lv2n:#2563EB;--lv2b:#93C5FD;--lv3:#D97706;--warn:#B45309;--warn-bg:rgba(217,119,6,.12)}
@@ -1897,8 +1928,8 @@ function renderAlluvialMacroView(){
 // Panel de detalle del producto, SOC o categoría seleccionada
 function renderAlvDetail(M){
   const el=$('#alv-detail'), A=state.alv, sel=A.sel;
-  if(!sel){ el.innerHTML=`<p class="alv-hint">Haz clic en un producto o en una SOC del diagrama para ver su perfil: SOC afectadas o productos implicados, proporción de RAM serias y no listadas, y las reacciones (PT) más frecuentes.</p>`; return; }
-  const {pK,sK,cK}=M, ramK=nameOf('reaction'), serK=nameOf('seriousness'), serV=labelMatch('seriousness',/^serio$/i), lisK=nameOf('listed'), noV=labelMatch('listed',/^no$/i);
+  if(!sel){ el._ctx=null; el.innerHTML=`<p class="alv-hint">Haz clic en un producto o en una SOC del diagrama para ver su perfil: SOC afectadas o productos implicados, proporción de RAM serias y no listadas, y las reacciones (PT) más frecuentes.</p>`; return; }
+  const {pK,sK,cK}=M, ramK=nameOf('reaction'), serK=nameOf('seriousness'), serV=labelMatch('seriousness',/^serio$/i), lisK=nameOf('listed'), noV=labelMatch('listed',/^no$/i), yesV=labelMatch('listed',/^s[ií]$/i);
   const unit=M.byCase?'Casos':'RAM', meas=rs=>M.byCase?new Set(rs.map(r=>r[cK]).filter(v=>v!=null)).size:rs.length;
   const inP=n=>n===OTHER_PROD?r=>!M.topSet.has(r[pK]):r=>r[pK]===n, inS=n=>n===OTHER_SOC?r=>!M.keepSoc.has(r[sK]):r=>r[sK]===n;
   const thirdL=ALV_THIRD.find(x=>x[0]===A.third)?.[1]||'';
@@ -1906,22 +1937,103 @@ function renderAlvDetail(M){
   const gK=sel.col===0?sK:pK, groups=new Map(); sub.forEach(r=>{const g=r[gK]; if(!groups.has(g))groups.set(g,[]); groups.get(g).push(r);});
   const tot=meas(sub), prodRows=new Map(); if(sel.col!==0) M.rows.forEach(r=>{const p=r[pK]; prodRows.set(p,(prodRows.get(p)||0)+1);});
   const pct=(a,b)=>b?pctf(100*a/b):'—';
-  const topPT=rs=>{ if(!ramK)return ''; const m=new Map(); rs.forEach(r=>{const v=r[ramK]; if(v!=null)m.set(v,(m.get(v)||0)+1);}); return [...m].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>`${esc(k)} (${v})`).join(', '); };
   const ser=rs=>serK&&serV?pct(rs.filter(r=>r[serK]===serV).length,rs.length):null, nol=rs=>lisK&&noV?pct(rs.filter(r=>r[lisK]===noV).length,rs.length):null;
-  const color=sel.col===0?css('--accent'):css('--ink2');
-  const rowsH=[...groups].map(([g,rs])=>({g,rs,m:meas(rs)})).sort((a,b)=>b.m-a.m).map(({g,rs,m})=>{
-    const sh=100*m/(tot||1);
-    return `<tr><td title="${esc(g)}">${esc(sel.col===0?socShort(g):g)}</td><td class="n">${fmt(m)}</td><td><span class="alv-bar" style="width:${Math.max(2,Math.round(sh*0.7))}px;background:${color}"></span>${pctf(sh)}</td>`+
-      (sel.col!==0?`<td class="n">${pct(rs.length,prodRows.get(g))}</td>`:'')+
-      (serK&&serV?`<td class="n">${ser(rs)}</td>`:'')+(lisK&&noV?`<td class="n">${nol(rs)}</td>`:'')+(ramK?`<td class="alv-pt">${topPT(rs)}</td>`:'')+'</tr>';
-  }).join('');
   const title=sel.col===0?`Perfil de RAM de ${sel.name}`:sel.col===1?`Productos con RAM en ${sel.name}`:`${thirdL}: ${sel.name}`;
+  const gName=sel.col===0?'SOC':'producto';
   const stats=[[fmt(sub.length),'RAM'],cK?[fmt(new Set(sub.map(r=>r[cK]).filter(v=>v!=null)).size),'casos']:null,[fmt(groups.size),sel.col===0?'SOC afectadas':'productos'],serK&&serV?[ser(sub),'RAM serias']:null,lisK&&noV?[nol(sub),'RAM no listadas']:null].filter(Boolean);
-  el.innerHTML=`<header><div><h3>${esc(title)}</h3><p class="cap">${sel.col===0?'Distribución de sus reacciones por sistema órgano-clase':'Productos que generan reacciones en esta categoría'}</p></div><button class="btn btn-sm" id="alv-clear">Quitar selección</button></header>`+
+  // estado del desglose: se reinicia al cambiar de selección
+  const key=sel.col+SEP+sel.name+SEP+A.third;
+  if(!A.det||A.det.key!==key) A.det={key,q:'',ser:'all',lis:'all',open:new Map(),table:false};
+  const D=A.det;
+  el._ctx={M,sel,sub,unit,meas,tot,gK,ramK,serK,serV,lisK,noV,yesV,prodRows,pct,ser,nol,title,gName,
+    groups:[...groups].map(([g,rs])=>({g,rs,m:meas(rs)})).sort((a,b)=>b.m-a.m)};
+  const segB=(k,v,l)=>`<button type="button" data-dset="${k}" data-v="${v}" aria-pressed="${D[k]===v}">${l}</button>`;
+  const ico={tbl:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>',
+    dl:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>'};
+  el.innerHTML=`<header><div><h3>${esc(title)}</h3><p class="cap">${sel.col===0?'Distribución de sus reacciones por sistema órgano-clase':'Productos que generan reacciones en esta categoría'}</p></div>`+
+    `<div class="tools"><button id="alv-dtbl" title="Ver la tabla de datos que origina el perfil" aria-label="Ver la tabla de datos" aria-pressed="${D.table}">${ico.tbl}</button>`+
+    `<button id="alv-dcsv" title="Descargar los datos (CSV)" aria-label="Descargar los datos en CSV">${ico.dl}</button>`+
+    `<button class="btn btn-sm" id="alv-clear">Quitar selección</button></div></header>`+
     `<p class="alv-stats">${stats.map(x=>`<span><b>${x[0]}</b> ${x[1]}</span>`).join('')}</p>`+
-    `<div class="table-scroll-sm" style="max-height:380px"><table><thead><tr><th>${sel.col===0?'SOC MedDRA':'Producto'}</th><th class="n">${unit}</th><th>% ${sel.col===0?'del producto':sel.col===1?'de la SOC':'del grupo'}</th>`+
+    `<div class="alv-dctl"><input type="search" id="alv-dq" placeholder="Buscar ${gName}…" aria-label="Buscar ${gName}" value="${esc(D.q)}">`+
+    (serK&&serV?`<span class="alv-dseg" role="group" aria-label="Filtrar por seriedad">Seriedad ${segB('ser','all','Todas')}${segB('ser','s','Serio')}${segB('ser','n','No serio')}</span>`:'')+
+    (lisK&&noV?`<span class="alv-dseg" role="group" aria-label="Filtrar por listado">Listado ${segB('lis','all','Todos')}${segB('lis','l','Listado')}${segB('lis','n','No listado')}</span>`:'')+
+    `<span class="alv-dinfo" id="alv-dinfo"></span></div>`+
+    `<div class="table-scroll-sm" id="alv-dbody" style="max-height:520px"></div>`;
+  $('#alv-dq').oninput=e=>{ D.q=e.target.value; drawAlvDetailBody(); };
+  drawAlvDetailBody();
+}
+// filas RAM que pasan los filtros de seriedad y listado del desglose
+function alvDetailPass(C,D){
+  return r=>(D.ser==='all'||(D.ser==='s'?r[C.serK]===C.serV:r[C.serK]!==C.serV))&&
+            (D.lis==='all'||(D.lis==='n'?r[C.lisK]===C.noV:C.yesV?r[C.lisK]===C.yesV:r[C.lisK]!==C.noV));
+}
+function alvDetailVisible(){
+  const C=$('#alv-detail')._ctx, D=state.alv.det, q=norm(D.q), pass=alvDetailPass(C,D);
+  const nameHit=g=>!q||norm(g??NODATA).includes(q)||(C.sel.col===0&&norm(socShort(g??NODATA)).includes(q));
+  return C.groups.filter(x=>nameHit(x.g)).map(x=>({...x,fr:x.rs.filter(pass)})).filter(x=>x.fr.length);
+}
+const ALV_STEP=6;
+function drawAlvDetailBody(){
+  const el=$('#alv-detail'), C=el._ctx; if(!C)return;
+  const D=state.alv.det, vis=alvDetailVisible(), box=$('#alv-dbody'), nR=vis.reduce((a,x)=>a+x.fr.length,0);
+  const filtered=D.q||D.ser!=='all'||D.lis!=='all';
+  $('#alv-dinfo').textContent=filtered?`${fmt(vis.length)} de ${fmt(C.groups.length)} ${C.sel.col===0?'SOC':'productos'} · ${fmt(nR)} RAM coinciden`:'';
+  $('#alv-dtbl').setAttribute('aria-pressed',D.table);
+  if(!vis.length){ box.innerHTML=`<div class="alv-hint" style="padding:16px">Ninguna RAM coincide con la búsqueda o los filtros.</div>`; return; }
+  if(D.table){ // tabla de datos que origina el perfil
+    const rows=vis.flatMap(x=>x.fr), cols=state.cols, show=rows.slice(0,300);
+    box.innerHTML=`<p class="alv-hint" style="padding:8px 10px">${fmt(rows.length)} registros${rows.length>300?' · se muestran los primeros 300 (el CSV los incluye todos)':''}</p>`+
+      '<table><thead><tr>'+cols.map(c=>`<th>${esc(c)}</th>`).join('')+'</tr></thead><tbody>'+show.map(r=>'<tr>'+cols.map(c=>`<td>${r[c]==null?'':esc(r[c])}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
+    return;
+  }
+  const {sel,ramK,serK,serV,lisK,noV,pct}=C, color=sel.col===0?css('--accent'):css('--ink2');
+  const nCols=3+(sel.col!==0?1:0)+(serK&&serV?1:0)+(lisK&&noV?1:0)+(ramK?1:0);
+  const topPT=rs=>{ if(!ramK)return ''; const m=new Map(); rs.forEach(r=>{const v=r[ramK]; if(v!=null)m.set(v,(m.get(v)||0)+1);}); return [...m].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>`${esc(k)} (${v})`).join(', '); };
+  const serTag=v=>v===serV?'<span class="alv-tag ser">Serio</span>':`<span class="alv-tag">${esc(v==null||v===NODATA?'Seriedad sin dato':v)}</span>`;
+  const lisTag=v=>v===noV?'<span class="alv-tag nol">No listado</span>':v==null||v===NODATA?'<span class="alv-tag">Listado sin dato</span>':/^s[ií]$/i.test(v)?'<span class="alv-tag">Listado</span>':`<span class="alv-tag">${esc(v)}</span>`;
+  const caret='<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  const body=vis.map((x,i)=>{
+    const {g,rs,m}=x, sh=100*m/(C.tot||1), open=D.open.has(g);
+    let h=`<tr class="alv-grow${open?' open':''}" data-gi="${i}"><td title="${esc(g)}"><button type="button" class="alv-exp" aria-expanded="${open}" aria-label="${open?'Ocultar':'Ver'} reacciones de ${esc(g)}">${caret}</button>${esc(sel.col===0?socShort(g):g)}</td><td class="n">${fmt(m)}</td><td><span class="alv-bar" style="width:${Math.max(2,Math.round(sh*0.7))}px;background:${color}"></span>${pctf(sh)}</td>`+
+      (sel.col!==0?`<td class="n">${pct(rs.length,C.prodRows.get(g))}</td>`:'')+
+      (serK&&serV?`<td class="n">${C.ser(rs)}</td>`:'')+(lisK&&noV?`<td class="n">${C.nol(rs)}</td>`:'')+(ramK?`<td class="alv-pt">${topPT(rs)}</td>`:'')+'</tr>';
+    if(open){
+      // desglose por reacción individual (PT + seriedad + listado), de la más a la menos frecuente
+      const agg=new Map();
+      for(const r of x.fr){ const pt=ramK?(r[ramK]??NODATA):NODATA, s=serK?r[serK]:null, l=lisK?r[lisK]:null, k=pt+SEP+s+SEP+l; let e=agg.get(k); if(!e)agg.set(k,e={pt,s,l,n:0}); e.n++; }
+      const list=[...agg.values()].sort((a,b)=>b.n-a.n||String(a.pt).localeCompare(String(b.pt),'es'));
+      const shown=Math.min(D.open.get(g)||ALV_STEP,list.length), rest=list.length-shown;
+      h+=`<tr class="alv-subrow"><td colspan="${nCols}"><div class="alv-sub"><table><thead><tr><th>Reacción adversa (PT)</th><th class="n">n</th><th class="n" title="Porcentaje sobre todas las RAM de ${esc(g)}">% ${sel.col===0?'de la SOC':'del grupo'}</th><th>Clasificación</th></tr></thead><tbody>`+
+        list.slice(0,shown).map(e=>`<tr><td>${esc(e.pt)}</td><td class="n">${fmt(e.n)}</td><td class="n">${pctf(100*e.n/rs.length)}</td><td>${serK?serTag(e.s):''}${lisK?lisTag(e.l):''}</td></tr>`).join('')+
+        `</tbody></table>`+
+        (x.fr.length<rs.length?`<p class="alv-subnote">${fmt(x.fr.length)} de ${fmt(rs.length)} RAM de esta ${C.sel.col===0?'SOC':'categoría'} coinciden con los filtros.</p>`:'')+
+        (rest>0?`<button type="button" class="alv-more" data-gi="${i}"><em>Ver más</em><span>(${fmt(Math.min(ALV_STEP,rest))} de ${fmt(rest)} restantes)</span></button>`:'')+
+        `</div></td></tr>`;
+    }
+    return h;
+  }).join('');
+  box.innerHTML=`<table><thead><tr><th>${sel.col===0?'SOC MedDRA':'Producto'}</th><th class="n">${C.unit}</th><th>% ${sel.col===0?'del producto':sel.col===1?'de la SOC':'del grupo'}</th>`+
     (sel.col!==0?'<th class="n" title="Proporción de todas las RAM del producto que caen en esta selección">% del producto</th>':'')+
-    (serK&&serV?'<th class="n">% serias</th>':'')+(lisK&&noV?'<th class="n">% no listadas</th>':'')+(ramK?'<th>PT más frecuentes</th>':'')+`</tr></thead><tbody>${rowsH}</tbody></table></div>`;
+    (serK&&serV?'<th class="n">% serias</th>':'')+(lisK&&noV?'<th class="n">% no listadas</th>':'')+(ramK?'<th>PT más frecuentes</th>':'')+`</tr></thead><tbody>${body}</tbody></table>`;
+  box._vis=vis;
+}
+function alvDetailClick(e){
+  const el=$('#alv-detail'), C=el._ctx, D=state.alv.det; if(!C||!D)return;
+  const vis=$('#alv-dbody')?._vis||[];
+  const more=e.target.closest('.alv-more');
+  if(more){ const g=vis[+more.dataset.gi]?.g; D.open.set(g,(D.open.get(g)||ALV_STEP)+ALV_STEP); drawAlvDetailBody(); return; }
+  const seg=e.target.closest('[data-dset]');
+  if(seg){ D[seg.dataset.dset]=seg.dataset.v; $$(`[data-dset="${seg.dataset.dset}"]`,el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===seg.dataset.v)); drawAlvDetailBody(); return; }
+  if(e.target.closest('#alv-dtbl')){ D.table=!D.table; drawAlvDetailBody(); return; }
+  if(e.target.closest('#alv-dcsv')){
+    const rows=alvDetailVisible().flatMap(x=>x.fr), cols=state.cols, q=v=>{v=v==null?'':String(v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+    const txt='﻿'+[cols.map(q).join(',')].concat(rows.map(r=>cols.map(c=>q(r[c])).join(','))).join('\n');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'})); a.download=norm(C.title).replace(/ /g,'_')+'.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    return;
+  }
+  const row=e.target.closest('tr.alv-grow');
+  if(row){ const g=vis[+row.dataset.gi]?.g; D.open.has(g)?D.open.delete(g):D.open.set(g,ALV_STEP); drawAlvDetailBody(); }
 }
 
 // ==================== MATRIZ PRODUCTO × SOC Y SUNBURST (enlazados a la selección del alluvial) ====================
@@ -2040,7 +2152,7 @@ function bindAlluvial(){
   const dlg=$('#alv-dlg'); $('#alv-open-cfg').onclick=()=>dlg.showModal(); dlg.onclick=e=>{ if(e.target===dlg)dlg.close(); };
   $('#alv-mx-dl').onclick=()=>downloadSvgElement($('#alv-matrix svg'),'matriz_producto_soc.svg');
   $('#alv-sun-dl').onclick=()=>downloadSvgElement($('#alv-sun svg'),'sunburst_perfil_ram.svg');
-  $('#alv-detail').onclick=e=>{ if(e.target.closest('#alv-clear')){A.sel=null; re();} };
+  $('#alv-detail').onclick=e=>{ if(e.target.closest('#alv-clear')){A.sel=null; re(); return;} alvDetailClick(e); };
   let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(state.view==='alluvial')re(); },150); });
   $('#btn-export-macro-svg').onclick=()=>downloadSvgElement($('#alv-chart svg'),'perfil_ram_producto_soc.svg');
   $('#btn-export-macro-png').onclick=()=>downloadPngElement($('#alv-chart svg'),'perfil_ram_producto_soc.png');
