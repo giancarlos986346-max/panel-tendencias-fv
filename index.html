@@ -364,6 +364,31 @@ details.md-det[open]>summary svg{transform:rotate(90deg)}
 .iconbtn{border-radius:8px}
 .md-tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
 .md-badge.ok{color:var(--accent);background:rgba(37,99,235,.1)}
+/* ---------- datos demográficos y línea de tiempo pacientes–casos ---------- */
+.demo-sec{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.demo-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
+.demo-head h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.demo-head p{margin:6px 0 0;color:var(--ink2);font-size:13.5px}
+.demo-sec .grid{margin-top:16px}
+.demo-sub{margin:26px 2px 12px;font-size:15px;font-weight:600;color:var(--ink)}
+.tl-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink2);margin:0 0 10px}
+.tl-legend span{display:inline-flex;align-items:center;gap:6px}
+.tl-legend i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.tl-legend i.ring{background:transparent;border:2px solid #DC2626;width:12px;height:12px}
+.tl-legend i.fu{width:6px;height:6px;background:var(--muted)}
+.tl-wrap{overflow-x:auto;min-height:60px}
+.tl-wrap svg{display:block}
+.tl-case{cursor:pointer;outline:none}
+.tl-case:focus-visible .tl-dot{stroke:var(--accent);stroke-width:3}
+.tl-empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
+.alluvial-tooltip.tl-tt{max-width:380px}
+.tl-tt .tl-meta{color:var(--ink2);margin:2px 0 6px}
+.tl-tt table{border-collapse:collapse;width:100%;margin:4px 0 6px;font-size:11.5px}
+.tl-tt td{padding:2px 6px 2px 0;border-top:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.tl-tt td:last-child{white-space:normal}
+.tl-tt .tl-dot-i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.tl-tt .tl-serious{color:#DC2626;font-weight:600}
+.tl-tt .tl-rams{color:var(--muted);font-size:11.5px}
 </style>
 
 </head>
@@ -434,6 +459,21 @@ details.md-det[open]>summary svg{transform:rotate(90deg)}
       <div class="insights" id="insights"></div>
       <div class="grid" id="grid"></div>
       <div id="empty" class="empty hide"><div><b>Ningún registro coincide con los filtros</b>Quita algún filtro para volver a ver datos.<div class="btnrow" style="justify-content:center"><button class="btn primary" id="btn-clear2">Quitar filtros</button></div></div></div>
+      <!-- ================== SECCIÓN: DATOS DEMOGRÁFICOS (requiere hoja VERSIONES) ================== -->
+      <section class="demo-sec hide" id="demo-sec" aria-labelledby="demo-h">
+        <div class="demo-head"><div><h2 id="demo-h">Datos demográficos</h2><p id="demo-subline"></p></div></div>
+        <div class="kpis" id="demo-kpis"></div>
+        <div class="grid" id="demo-grid"></div>
+        <h3 class="demo-sub">Relación pacientes – casos</h3>
+        <article class="card wide">
+          <header>
+            <div><h3>Pacientes con más de un caso reportado</h3><p class="cap" id="tl-sub"></p></div>
+            <div class="tools"><button id="tl-dl" title="Descargar SVG" aria-label="Descargar SVG"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></button></div>
+          </header>
+          <div class="tl-legend" id="tl-legend"></div>
+          <div class="tl-wrap" id="tl-chart"></div>
+        </article>
+      </section>
     </div>
 
     
@@ -717,7 +757,9 @@ const ORD=[
   {l:['leve','moderada','grave'],ramp:true},{l:['leve','moderado','severo','grave'],ramp:true},
   {l:['improbable','condicional','posible','probable','definida'],ramp:true},
   {l:['baja','media','alta'],ramp:true},{l:['no serio','serio'],ramp:false},{l:['no','si','sí'],ramp:false},
-  {l:MONTHS.map(m=>m.toLowerCase()),ramp:false}
+  {l:MONTHS.map(m=>m.toLowerCase()),ramp:false},
+  {l:['0–11 años','12–17 años','18–44 años','45–64 años','≥65 años'],ramp:true},
+  {l:['recuperado','en recuperacion','en recuperación','recuperado con secuela','no recuperado','mortal','desconocido'],ramp:false}
 ];
 const PAL={light:['#2563EB','#7C3AED','#0891B2','#D97706','#DB2777','#16A34A','#EA580C','#64748B'],
            dark:['#3B82F6','#A78BFA','#22D3EE','#F59E0B','#F472B6','#22C55E','#FB923C','#94A3B8']};
@@ -773,6 +815,9 @@ async function loadFile(file){
     }
     if(!sheets.length) throw new Error('No encontré una tabla con datos en el archivo.');
     sheets.sort((a,b)=>b.score-a.score||b.rows.length-a.rows.length);
+    // hoja complementaria de pacientes y versiones (ID_PACIENTE + V + DESENLACE): no compite como hoja principal
+    state.verSheet=sheets.find(isVersionSheet)||null;
+    if(state.verSheet&&sheets.length>1&&sheets[0]===state.verSheet){ sheets.splice(0,1); sheets.push(state.verSheet); }
     state.sheets=sheets; state.sheetIdx=0; state.source={name:file.name,demo:false};
     useSheet(0,true); toast('Archivo cargado: '+fmt(state.rows.length)+' registros');
   }catch(e){ console.error(e); toast('No pude leer el archivo: '+e.message); }
@@ -781,7 +826,7 @@ async function loadFile(file){
 function loadDemo(){
   const d=JSON.parse($('#sample-data').textContent);
   state.sheets=[{name:'Datos de prueba',headers:d.headers,rows:d.rows,score:0}];
-  state.sheetIdx=0; state.source={name:'Datos de prueba',demo:true}; useSheet(0,true);
+  state.verSheet=null; state.sheetIdx=0; state.source={name:'Datos de prueba',demo:true}; useSheet(0,true);
 }
 function useSheet(i,resetFilters){
   state.sheetIdx=i; const s=state.sheets[i]; state.map=detectMap(s.headers);
@@ -889,10 +934,177 @@ function processData(){
     for(const o of out){ const y=o[yK]; o['Periodo']=(y&&/^\d{4}$/.test(y)&&o.__m)?y+'-'+String(o.__m).padStart(2,'0'):null; }
     state.cols.push('Periodo');
   }
+  buildCaseModel();
   state.dataVer=(state.dataVer||0)+1;
   buildDims();
 }
 const nameOf=r=>state.map[r]!=null?state.sheets[state.sheetIdx].headers[state.map[r]]:null;
+
+/* ======================= pacientes, casos y versiones (hoja VERSIONES) ======================= */
+// Columnas de nivel caso que se agregan a cada fila RAM: así responden a los filtros, al constructor y a la tabla.
+const DC={patient:'Paciente',sex:'Sexo',age:'Edad',ageGroup:'Grupo etario',sev:'Gravedad (caso)',outcome:'Desenlace final',crit:'Criterio de seriedad',fu:'N° de seguimientos'};
+const DEMO_DIMS=[DC.patient,DC.sex,DC.ageGroup,DC.sev,DC.outcome,DC.crit,DC.fu];
+const caseKey=s=>String(s??'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function isVersionSheet(s){ const h=s.headers.map(norm); return h.includes('id paciente')&&h.includes('desenlace')&&(h.includes('v')||h.includes('version')); }
+function xlDate(v){
+  if(v==null||v==='')return null;
+  if(typeof v==='number')return v>59&&v<100000?new Date(Math.round((v-25569)*864e5)):null;
+  const s=String(v).trim(); let m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/);
+  if(m)return new Date(Date.UTC(+m[3],m[2]-1,+m[1]));
+  m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if(m)return new Date(Date.UTC(+m[1],m[2]-1,+m[3]));
+  const d=new Date(s); return isNaN(d)?null:d;
+}
+const fmtDate=d=>d?String(d.getUTCDate()).padStart(2,'0')+'/'+String(d.getUTCMonth()+1).padStart(2,'0')+'/'+d.getUTCFullYear():'sin fecha';
+function ageGroup(a){ if(a==null||isNaN(a))return null; return a<12?'0–11 años':a<18?'12–17 años':a<45?'18–44 años':a<65?'45–64 años':'≥65 años'; }
+function buildCaseModel(){
+  state.model=null; const S=state.verSheet, caseK=nameOf('case'); if(!S||!caseK)return;
+  const H=S.headers.map(norm), ix=(...ns)=>{ for(const n of ns){ const i=H.indexOf(n); if(i>=0)return i; } return -1; };
+  const I={pat:ix('id paciente'),cas:ix('cod caso','codigo caso','codigo de caso','caso'),v:ix('v','version'),date:ix('fecha'),prod:ix('producto'),sex:ix('sexo'),age:ix('edad'),
+    ind:ix('indicacion'),sev:ix('gravedad'),crit:ix('desenlace grave'),out:ix('desenlace'),last:ix('ultima version'),link:ix('vinculo paciente')};
+  if(I.cas<0||I.pat<0)return;
+  const cell=(r,i)=>i<0?null:cleanCell(r[i]), cases=new Map(); let nV=0;
+  for(const r of S.rows){
+    const code=cell(r,I.cas); if(!code)continue; const k=caseKey(code); nV++;
+    let c=cases.get(k); if(!c)cases.set(k,c={key:k,code,versions:[],rams:[]});
+    c.versions.push({v:parseInt(cell(r,I.v),10)||c.versions.length+1,date:xlDate(I.date<0?null:r[I.date]),outcome:cell(r,I.out),sev:cell(r,I.sev),crit:cell(r,I.crit),
+      last:/^s[ií]/i.test(cell(r,I.last)||''),pat:cell(r,I.pat),prod:cell(r,I.prod),sex:cell(r,I.sex),age:cell(r,I.age),ind:cell(r,I.ind),link:cell(r,I.link)});
+  }
+  for(const c of cases.values()){
+    c.versions.sort((a,b)=>a.v-b.v);
+    const F=c.versions[0], L=c.versions.find(x=>x.last)||c.versions[c.versions.length-1];
+    Object.assign(c,{patient:L.pat||F.pat||'NI-'+c.code,link:L.link||F.link,product:L.prod||F.prod,sex:L.sex||F.sex,indication:L.ind||F.ind,
+      age:L.age!=null&&!isNaN(parseFloat(L.age))?parseFloat(L.age):null,severity:L.sev,outcome:L.outcome,crit:L.crit,serious:!!L.crit,
+      nFU:c.versions.length-1});
+    c.mortal=/mortal/i.test(c.outcome||'')||/muerte/i.test(c.crit||'');
+    const ds=c.versions.map(x=>x.date).filter(Boolean);
+    c.start=F.date||(ds.length?new Date(Math.min(...ds)):null); c.end=ds.length?new Date(Math.max(...ds)):c.start;
+  }
+  const patients=new Map();
+  for(const c of cases.values()){ let p=patients.get(c.patient); if(!p)patients.set(c.patient,p={id:c.patient,cases:[]}); p.cases.push(c); }
+  for(const p of patients.values()){
+    p.cases.sort((a,b)=>(a.start||0)-(b.start||0)); p.cases.forEach((c,i)=>c.order=i+1);
+    p.probable=p.cases.some(c=>/probable/i.test(c.link||''));
+  }
+  // une cada RAM con su caso
+  const hs=state.sheets[state.sheetIdx].headers, vK=hs.find(h=>norm(h)==='v')||null, ramK=nameOf('reaction'), tv=x=>x?tidy(x):null, ramKeys=new Set();
+  for(const r of state.rows){
+    const rk=caseKey(r[caseK]); if(rk)ramKeys.add(rk);
+    const c=cases.get(rk);
+    if(c&&ramK&&r[ramK]) c.rams.push({name:r[ramK],v:vK?parseInt(r[vK],10)||1:1});
+    r[DC.patient]=c?c.patient:null; r[DC.sex]=c?tv(c.sex):null; r[DC.age]=c&&c.age!=null?String(c.age):null; r[DC.ageGroup]=c?ageGroup(c.age):null;
+    r[DC.sev]=c?tv(c.severity):null; r[DC.outcome]=c?tv(c.outcome):null; r[DC.crit]=c?(c.serious?tv(c.crit):'No serio'):null; r[DC.fu]=c?String(c.nFU):null;
+  }
+  for(const k of Object.values(DC)) if(!state.cols.includes(k)) state.cols.push(k);
+  state.model={cases,patients,nVersions:nV,
+    onlyVer:[...cases.values()].filter(c=>!ramKeys.has(c.key)).map(c=>c.code),
+    onlyRam:[...new Set(state.rows.filter(r=>{const k=caseKey(r[caseK]);return k&&!cases.has(k);}).map(r=>String(r[caseK])))]};
+}
+
+const DEMO_CHARTS=[
+  {id:'dm-out',dim:DC.outcome,type:'donut',title:'Casos según desenlace final'},
+  {id:'dm-sev',dim:DC.sev,type:'bar',title:'Casos según gravedad'},
+  {id:'dm-crit',dim:DC.crit,type:'hbar',title:'Casos según seriedad y criterio de desenlace grave'},
+  {id:'dm-fu',dim:DC.fu,type:'bar',title:'Casos según número de seguimientos'},
+  {id:'dm-sex',dim:DC.sex,type:'donut',title:'Casos según sexo'},
+  {id:'dm-age',dim:DC.ageGroup,type:'bar',title:'Casos según grupo etario'},
+].map(c=>({measure:'reports',split:'',top:10,...c}));
+function renderDemographics(rows){
+  const sec=$('#demo-sec'), M=state.model;
+  if(!M||!rows.length){ sec.classList.add('hide'); DEMO_CHARTS.forEach(c=>{charts.get(c.id)?.destroy();charts.delete(c.id);}); $('#tl-chart').innerHTML=''; state._tlKeys=null; return; }
+  sec.classList.remove('hide');
+  const caseK=nameOf('case'), keys=new Set();
+  for(const r of rows){ const k=caseKey(r[caseK]); if(M.cases.has(k))keys.add(k); }
+  const cs=[...keys].map(k=>M.cases.get(k)), pats=new Set(cs.map(c=>c.patient)), n=cs.length||1;
+  const multi=[...pats].filter(p=>M.patients.get(p).cases.length>1).length, withFU=cs.filter(c=>c.nFU>0).length, totFU=cs.reduce((a,c)=>a+c.nFU,0);
+  $('#demo-subline').textContent=`${fmt(cs.length)} casos de ${fmt(pats.size)} pacientes según los filtros activos · se usa el último estado de cada caso (hoja «${state.verSheet.name}»)`;
+  const K=[[fmt(cs.length),'Casos'],[fmt(pats.size),'Pacientes'],[fmt(multi),'Pacientes con más de un caso'],[pctf(100*withFU/n),`Casos con seguimiento (${fmt(withFU)})`],
+    [(totFU/n).toFixed(1).replace('.',','),`Seguimientos por caso (total ${fmt(totFU)})`],[fmt(cs.filter(c=>c.serious).length),'Casos serios'],[fmt(cs.filter(c=>c.mortal).length),'Casos con desenlace mortal']];
+  $('#demo-kpis').innerHTML=K.map(k=>`<div class="kpi"><b>${k[0]}</b><span>${esc(k[1])}</span></div>`).join('');
+  const g=$('#demo-grid'); g.innerHTML='';
+  for(const c of DEMO_CHARTS){
+    if(!state.dims[c.dim]){ charts.get(c.id)?.destroy(); charts.delete(c.id); continue; }
+    const el=document.createElement('article'); el.className='card'; el.innerHTML=cardHTML(c,true); g.appendChild(el); wireCard(el,c); fillCard(el,c,rows);
+  }
+  state._tlKeys=keys; renderTimeline(keys);
+}
+
+/* ---------- línea de tiempo: pacientes con más de un caso ---------- */
+const OUT_ORDER=['recuperado','en recuperacion','recuperado con secuela','no recuperado','mortal','desconocido'];
+const outColor=o=>semColor(o||'')||grayFor();
+function tlTip(e,html){
+  const t=$('#alluvial-tt');
+  if(!html){ t.style.opacity='0'; return; }
+  t.classList.add('tl-tt'); alvTip(e,html);
+}
+function tlTipHtml(c){
+  const M=state.model, p=M.patients.get(c.patient), lastC=p.cases[p.cases.length-1];
+  const vs=c.versions.map((v,i)=>`<tr><td>V${v.v}</td><td>${i?'Seguimiento '+i:'Inicial'}</td><td>${fmtDate(v.date)}</td><td><span class="tl-dot-i" style="background:${outColor(v.outcome)}"></span>${esc(v.outcome?tidy(v.outcome):NODATA)}</td></tr>`).join('');
+  const names=[...new Set(c.rams.map(r=>r.name+(r.v>1?` (V${r.v})`:'')))];
+  const demo=[c.sex&&tidy(c.sex),c.age!=null?fmt(c.age)+' años':null,c.indication&&tidy(c.indication)].filter(Boolean).map(esc).join(' · ');
+  return `<b>${esc(c.code)}${c.product?' · '+esc(c.product):''}</b>`+
+    `<div class="tl-meta">Paciente ${esc(c.patient)} · caso ${c.order} de ${p.cases.length}${/probable/i.test(c.link||'')?' · vínculo probable':''}${demo?'<br>'+demo:''}</div>`+
+    `<div>${c.nFU?`${c.nFU} seguimiento${c.nFU>1?'s':''}`:'Sin seguimientos'} · ${fmtDate(c.start)} → ${fmtDate(c.end)}</div>`+
+    `<table>${vs}</table>`+
+    `<div>Desenlace final del caso: <strong style="color:${outColor(c.outcome)}">${esc(c.outcome?tidy(c.outcome):NODATA)}</strong>${c.severity?' · Gravedad: '+esc(tidy(c.severity)):''}</div>`+
+    (c.serious?`<div class="tl-serious">Caso serio: ${esc(tidy(c.crit))}</div>`:'<div>Caso no serio</div>')+
+    (lastC!==c?`<div class="tl-meta" style="margin-top:4px">Último desenlace del paciente: ${esc(lastC.outcome?tidy(lastC.outcome):NODATA)} (${esc(lastC.code)}, ${fmtDate(lastC.end)})</div>`:'')+
+    (names.length?`<div class="tl-rams">RAM (${names.length}): ${esc(names.slice(0,6).join(', '))}${names.length>6?'…':''}</div>`:'');
+}
+function renderTimeline(keys){
+  const M=state.model, box=$('#tl-chart'); tlTip(null);
+  const pats=[...M.patients.values()].filter(p=>p.cases.length>1&&p.cases.some(c=>keys.has(c.key)))
+    .sort((a,b)=>b.cases.length-a.cases.length||(a.cases[0].start||0)-(b.cases[0].start||0));
+  const all=pats.flatMap(p=>p.cases), dimmed=all.some(c=>!keys.has(c.key));
+  $('#tl-sub').textContent=pats.length?`${fmt(pats.length)} pacientes · ${fmt(all.length)} casos · cada punto es un caso en su fecha de notificación inicial y la barra llega a su último seguimiento. Pasa el cursor por un punto para ver el detalle.`:'';
+  const outs=[...new Set(all.map(c=>c.outcome?tidy(c.outcome):NODATA))].sort((a,b)=>{const ia=OUT_ORDER.indexOf(norm(a)),ib=OUT_ORDER.indexOf(norm(b));return (ia<0?99:ia)-(ib<0?99:ib);});
+  $('#tl-legend').innerHTML=pats.length?outs.map(o=>`<span><i style="background:${outColor(o)}"></i>${esc(o)}</span>`).join('')+
+    `<span><i class="ring"></i>Caso serio</span><span><i class="fu"></i>Seguimiento</span>${dimmed?'<span><i style="background:var(--muted);opacity:.3"></i>Fuera de los filtros</span>':''}${pats.some(p=>p.probable)?'<span>* vínculo de paciente probable</span>':''}`:'';
+  if(!pats.length){ box.innerHTML='<div class="tl-empty">Ningún paciente con más de un caso en la selección actual.</div>'; return; }
+  const ts=all.flatMap(c=>[c.start,c.end]).filter(Boolean).map(Number);
+  if(!ts.length){ box.innerHTML='<div class="tl-empty">Los casos no tienen fechas válidas.</div>'; return; }
+  const DAY=864e5, W=Math.max(680,box.clientWidth||900), LW=168, R=28, TOP=30, LH=44, H=TOP+pats.length*LH+6;
+  let lo=Math.min(...ts), hi=Math.max(...ts); if(hi-lo<30*DAY){const m=(lo+hi)/2; lo=m-15*DAY; hi=m+15*DAY;}
+  const pad=(hi-lo)*0.04; lo-=pad; hi+=pad;
+  const X=t=>LW+(t-lo)/(hi-lo)*(W-LW-R);
+  const ink=css('--ink'), muted=css('--muted'), line=css('--line'), soft=css('--soft'), panel=css('--panel'), red=isDark()?'#EF4444':'#DC2626';
+  // marcas del eje (meses o años según el rango)
+  const maxT=Math.max(2,Math.floor((W-LW-R)/72)), spanM=(hi-lo)/(30.44*DAY), step=[1,2,3,6,12,24,60].find(s=>spanM/s<=maxT)||120;
+  const d0=new Date(lo); let y=d0.getUTCFullYear(), m=d0.getUTCMonth();
+  if(step>=12){ m=0; while(y%(step/12))y--; } else while(m%step)m++;
+  const ticks=[]; for(let i=0;i<200;i++){ const t=Date.UTC(y,m,1); if(t>hi)break; if(t>=lo)ticks.push(t); m+=step; }
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Línea de tiempo de ${pats.length} pacientes con más de un caso" font-family="Inter,'Segoe UI',Roboto,system-ui,sans-serif">`;
+  pats.forEach((p,i)=>{ if(i%2)s+=`<rect x="0" y="${TOP+i*LH}" width="${W}" height="${LH}" fill="${soft}"/>`; });
+  for(const t of ticks){ const x=X(t), d=new Date(t);
+    s+=`<line x1="${x}" x2="${x}" y1="${TOP-6}" y2="${H}" stroke="${line}"/><text x="${x}" y="${TOP-12}" font-size="11" fill="${muted}" text-anchor="middle">${step>=12?d.getUTCFullYear():MONTHS[d.getUTCMonth()]+' '+String(d.getUTCFullYear()).slice(2)}</text>`; }
+  pats.forEach((p,i)=>{
+    const yc=TOP+i*LH+LH/2, f=p.cases[0], l=p.cases[p.cases.length-1];
+    s+=`<text x="10" y="${yc+4}" font-size="12.5" fill="${ink}" font-weight="600">${esc(p.id)}${p.probable?'*':''}<tspan font-weight="400" fill="${muted}"> · ${p.cases.length} casos</tspan></text>`;
+    if(f.start&&l.end) s+=`<line x1="${X(+f.start)}" x2="${X(+l.end)}" y1="${yc}" y2="${yc}" stroke="${line}" stroke-width="2"/>`;
+    let prevX=-99, off=0;
+    for(const c of p.cases){
+      if(!c.start)continue;
+      const x=X(+c.start), x2=X(+(c.end||c.start)), col=outColor(c.outcome);
+      off=x-prevX<16?(off===0?-9:off<0?9:0):0; prevX=x; const yy=yc+off;
+      const lbl=`${c.code}: ${fmtDate(c.start)}, ${c.nFU} seguimiento(s), desenlace ${c.outcome||NODATA}${c.serious?', serio':''}`;
+      s+=`<g class="tl-case" tabindex="0" data-k="${esc(c.key)}" opacity="${keys.has(c.key)?1:.28}" aria-label="${esc(lbl)}">`;
+      s+=`<rect x="${x-12}" y="${yy-12}" width="${Math.max(x2-x,0)+24}" height="24" fill="transparent"/>`;
+      if(x2>x+1) s+=`<line x1="${x}" x2="${x2}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="4" stroke-linecap="round" opacity=".45"/>`;
+      for(const v of c.versions.slice(1)) if(v.date) s+=`<circle cx="${X(+v.date)}" cy="${yy}" r="3" fill="${outColor(v.outcome)}" stroke="${panel}" stroke-width="1"/>`;
+      if(c.serious) s+=`<circle cx="${x}" cy="${yy}" r="10.5" fill="none" stroke="${red}" stroke-width="2"/>`;
+      s+=`<circle class="tl-dot" cx="${x}" cy="${yy}" r="7" fill="${col}" stroke="${panel}" stroke-width="2"/></g>`;
+    }
+  });
+  box.innerHTML=s+'</svg>';
+  $$('.tl-case',box).forEach(g=>{
+    const c=M.cases.get(g.dataset.k);
+    g.addEventListener('mousemove',e=>tlTip(e,tlTipHtml(c)));
+    g.addEventListener('mouseleave',()=>tlTip(null));
+    g.addEventListener('focus',()=>{const r=g.getBoundingClientRect(); tlTip({clientX:r.right,clientY:r.top},tlTipHtml(c));});
+    g.addEventListener('blur',()=>tlTip(null));
+  });
+}
+$('#tl-dl').onclick=()=>downloadSvgElement($('#tl-chart svg'),'linea_tiempo_pacientes_casos.svg');
+let tlRz; addEventListener('resize',()=>{ clearTimeout(tlRz); tlRz=setTimeout(()=>{ if(state.model&&state._tlKeys&&state.view==='panel')renderTimeline(state._tlKeys); },150); });
 function prettyLabel(h){
   for(const r of RK) if(nameOf(r)===h) return ROLES[r].label;
   if(h==='Periodo') return 'Periodo (año-mes)';
@@ -909,7 +1121,9 @@ function buildDims(){
     const counts=new Map();
     for(const r of state.rows){ const v=r[c]??NODATA; counts.set(v,(counts.get(v)||0)+1); }
     const d=counts.size-(counts.has(NODATA)?1:0);
-    if(c===caseK||d<2||d>400||(n>=40&&d>0.5*n))continue;
+    const forced=state.model&&(c===caseK||DEMO_DIMS.includes(c));
+    if(!forced&&(c===caseK||d<2||d>400||(n>=40&&d>0.5*n)))continue;
+    if(forced&&d<1)continue;
     const labels=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a));
     const ord=ordinalFor(labels);
     const numeric=labels.filter(x=>x!==NODATA).every(x=>/^-?\d+(\.\d+)?$/.test(x));
@@ -947,7 +1161,10 @@ function colorFor(dimKey,label){
   return semColor(label)||state.colorCache[key].get(label)||grayFor();
 }
 const SEM={'serio':['#DC2626','#EF4444'],'grave':['#DC2626','#EF4444'],'severo':['#DC2626','#EF4444'],'no serio':['#2563EB','#3B82F6'],
-  'moderada':['#D97706','#F59E0B'],'moderado':['#D97706','#F59E0B'],'leve':['#16A34A','#22C55E'],'no aplica':['#94A3B8','#475569']};
+  'moderada':['#D97706','#F59E0B'],'moderado':['#D97706','#F59E0B'],'leve':['#16A34A','#22C55E'],'no aplica':['#94A3B8','#475569'],
+  // desenlace del caso
+  'recuperado':['#16A34A','#22C55E'],'en recuperacion':['#0891B2','#22D3EE'],'recuperado con secuela':['#D97706','#F59E0B'],
+  'no recuperado':['#EA580C','#FB923C'],'mortal':['#7F1D1D','#F87171'],'desconocido':['#94A3B8','#64748B']};
 function semColor(label){ const s=SEM[norm(label)]; return s?s[isDark()?1:0]:null; }
 function textOn(hex){
   const n=parseInt(hex.slice(1),16),f=c=>{c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)};
@@ -1140,7 +1357,7 @@ function defaultCharts(){
 function renderAll(anim){
   state._noAnim=!anim;
   const rows=filteredRows();
-  renderHeader(rows); renderKPIs(rows); renderInsights(rows); renderGrid(rows); renderSource(); renderTable(rows); updateClear();
+  renderHeader(rows); renderKPIs(rows); renderInsights(rows); renderGrid(rows); renderDemographics(rows); renderSource(); renderTable(rows); updateClear();
   if(state.view==='product') renderProductView();
   if(state.view==='alluvial') renderAlluvialMacroView();
   if(state.view==='builder') renderBuilder();
@@ -1196,13 +1413,16 @@ function renderSource(){
   const ni=(state.normInfo||[]).filter(x=>x.before>x.after);
   if(state.socInvalid) h+=`<span style="display:block;margin-top:4px;color:#FBBF24" title="Valores de la columna SOC cuyo código o nombre no corresponde a ninguno de los 27 SOC de MedDRA (p. ej. un PT o HLGT)">${fmt(state.socInvalid)} valor(es) de SOC no reconocidos como SOC MedDRA</span>`;
   if(ni.length) h+=`<span style="display:block;margin-top:4px" title="Variantes de escritura unificadas: SOC por código MedDRA, productos y RAM por nombre o código">Normalizado: ${ni.map(x=>`${x.label} ${fmt(x.before)} → ${fmt(x.after)}`).join(' · ')}</span>`;
+  const M=state.model; if(M) h+=`<span style="display:block;margin-top:4px" title="Hoja de pacientes y versiones unida por código de caso">Pacientes y versiones: hoja «${esc(state.verSheet.name)}» · ${fmt(M.cases.size)} casos · ${fmt(M.patients.size)} pacientes · ${fmt(M.nVersions)} versiones</span>`;
+  if(M&&(M.onlyRam.length||M.onlyVer.length)) h+=`<span style="display:block;margin-top:4px;color:#FBBF24" title="${esc([M.onlyRam.length?'Sin versiones: '+M.onlyRam.join(', '):'',M.onlyVer.length?'Sin RAM: '+M.onlyVer.join(', '):''].filter(Boolean).join(' · '))}">${fmt(M.onlyRam.length+M.onlyVer.length)} caso(s) presentes solo en una de las dos hojas</span>`;
   if(state.sheets.length>1&&!state.source.demo) h+=`<select id="sheetsel" aria-label="Hoja del libro">${state.sheets.map((x,i)=>`<option value="${i}"${i===state.sheetIdx?' selected':''}>Hoja: ${esc(x.name)} (${fmt(x.rows.length)} filas)</option>`).join('')}</select>`;
   $('#src').innerHTML=h; const sel=$('#sheetsel'); if(sel)sel.onchange=()=>{busy(true,'Procesando hoja…');setTimeout(()=>{useSheet(+sel.value,true);busy(false);},30);};
 }
 
 /* ======================= filtros ======================= */
 function buildFilters(){
-  const D=state.dims, order=['year','seriousness','severity','causality','listed','product','soc'].map(nameOf).filter(k=>k&&D[k]);
+  const D=state.dims, order=['year','seriousness','severity','causality','listed','product','soc'].map(nameOf)
+    .concat(state.model?[DC.patient,nameOf('case'),DC.sex,DC.ageGroup,DC.outcome,DC.sev]:[]).filter(k=>k&&D[k]);
   const extras=Object.keys(D).filter(k=>!order.includes(k)&&k!=='Periodo'&&D[k].distinct<=30&&!D[k].numeric&&k!==nameOf('month')&&k!==nameOf('reaction')).slice(0,5);
   const keys=order.concat(extras), box=$('#filters'); box.innerHTML='';
   for(const k of keys){
