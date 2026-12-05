@@ -1210,7 +1210,7 @@ function tlSvg(pats,keys,Wb,idOf){
   const all=pats.flatMap(p=>p.cases);
   const ts=all.flatMap(c=>[c.start,c.end]).filter(Boolean).map(Number);
   if(!ts.length)return null;
-  const DAY=864e5, W=Math.max(680,Wb||900), LW=168, R=28, TOP=30, LH=44, H=TOP+pats.length*LH+6;
+  const DAY=864e5, W=Math.max(680,Wb||900), LW=168, R=28, TOP=44, LH=44, H=TOP+pats.length*LH+6;
   let lo=Math.min(...ts), hi=Math.max(...ts); if(hi-lo<30*DAY){const m=(lo+hi)/2; lo=m-15*DAY; hi=m+15*DAY;}
   const pad=(hi-lo)*0.04; lo-=pad; hi+=pad;
   const X=t=>LW+(t-lo)/(hi-lo)*(W-LW-R);
@@ -1222,8 +1222,13 @@ function tlSvg(pats,keys,Wb,idOf){
   const ticks=[]; for(let i=0;i<200;i++){ const t=Date.UTC(y,m,1); if(t>hi)break; if(t>=lo)ticks.push(t); m+=step; }
   let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Línea de tiempo de ${pats.length} pacientes con más de un caso" font-family="Inter,'Segoe UI',Roboto,system-ui,sans-serif">`;
   pats.forEach((p,i)=>{ if(i%2)s+=`<rect x="0" y="${TOP+i*LH}" width="${W}" height="${LH}" fill="${soft}"/>`; });
-  for(const t of ticks){ const x=X(t), d=new Date(t);
-    s+=`<line x1="${x}" x2="${x}" y1="${TOP-6}" y2="${H}" stroke="${line}"/><text x="${x}" y="${TOP-12}" font-size="11" fill="${muted}" text-anchor="middle">${step>=12?d.getUTCFullYear():MONTHS[d.getUTCMonth()]+' '+String(d.getUTCFullYear()).slice(2)}</text>`; }
+  let lastY=null;
+  for(const t of ticks){ const x=X(t), d=new Date(t), yr=d.getUTCFullYear();
+    const txt=(v,yy,extra='')=>`<text x="${x}" y="${yy}" font-size="11" fill="${muted}" text-anchor="middle"${extra}>${v}</text>`;
+    s+=`<line x1="${x}" x2="${x}" y1="${TOP-6}" y2="${H}" stroke="${line}"/>`;
+    // fila 1: mes; fila 2: año (en la primera marca de cada año)
+    if(step>=12)s+=txt(yr,TOP-12); else { s+=txt(MONTHS[d.getUTCMonth()].toUpperCase(),TOP-26); if(yr!==lastY)s+=txt(yr,TOP-12,' font-weight="600"'); }
+    lastY=yr; }
   pats.forEach((p,i)=>{
     const yc=TOP+i*LH+LH/2, f=p.cases[0], l=p.cases[p.cases.length-1];
     s+=`<text x="10" y="${yc+4}" font-size="12.5" fill="${ink}" font-weight="600">${esc(idOf?idOf(p.id):p.id)}${p.probable?'*':''}<tspan font-weight="400" fill="${muted}"> · ${p.cases.length} casos</tspan></text>`;
@@ -1283,7 +1288,8 @@ function buildDims(){
     const counts=new Map();
     for(const r of state.rows){ const v=r[c]??NODATA; counts.set(v,(counts.get(v)||0)+1); }
     const d=counts.size-(counts.has(NODATA)?1:0);
-    const forced=state.model&&(c===caseK||DEMO_DIMS.includes(c));
+    // la reacción adversa siempre es analizable, aunque tenga muchos términos distintos
+    const forced=c===nameOf('reaction')||(state.model&&(c===caseK||DEMO_DIMS.includes(c)));
     if(!forced&&(c===caseK||d<2||d>400||(n>=40&&d>0.5*n)))continue;
     if(forced&&d<1)continue;
     const labels=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a));
@@ -1465,6 +1471,23 @@ const vlPlugin={id:'vl',afterDatasetsDraw(ch,_,o){
 }};
 Chart.register(vlPlugin);
 
+// Eje temporal AAAA-MM: iniciales del mes y, en una segunda fila, el año centrado bajo sus meses
+const isYM=v=>/^\d{4}-\d{2}$/.test(v);
+const monthAbbr=v=>MONTHS[+v.slice(5)-1].toUpperCase();
+const yearRowPlugin={id:'yr',afterDraw(ch,_,o){
+  if(!o||!o.on)return; const x=ch.scales.x, ticks=x.ticks; if(!ticks.length)return;
+  const labs=ch.data.labels, groups=[];
+  labs.forEach((l,i)=>{ if(!isYM(l))return; const y=l.slice(0,4), g=groups[groups.length-1]; if(g&&g.y===y)g.b=i; else groups.push({y,a:i,b:i}); });
+  if(!groups.length)return;
+  const ctx=ch.ctx, half=x.width/labs.length/2, base=x.bottom-4; ctx.save();
+  ctx.font='600 11.5px Inter,"Segoe UI",Roboto,system-ui,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.fillStyle=o.ink; ctx.strokeStyle=o.line; ctx.lineWidth=1;
+  groups.forEach((g,i)=>{ const l=x.getPixelForValue(g.a)-half, r=x.getPixelForValue(g.b)+half;
+    ctx.fillText(g.y,(l+r)/2,base);
+    if(i){ ctx.beginPath(); ctx.moveTo(l,x.top); ctx.lineTo(l,x.bottom); ctx.stroke(); } });
+  ctx.restore();
+}};
+Chart.register(yearRowPlugin);
+
 function buildChart(canvas,cfg,data){
   const ink=css('--ink'),ink2=css('--ink2'),muted=css('--muted'),line=css('--line'),panel=css('--panel');
   const dimKey=cfg.dim, split=data.split, many=data.labels.length;
@@ -1504,8 +1527,13 @@ function buildChart(canvas,cfg,data){
     opts.plugins.legend.display=true;
   }
   if(type!=='doughnut'){
+    const monthly=data.labels.some(isYM);
     const cat={grid:{display:false},border:{color:line},ticks:{color:muted,font:axisFont,autoSkip:!horiz,maxRotation:0,
-      callback:function(v){const l=this.getLabelForValue(v);return l.length>(horiz?40:16)?l.slice(0,(horiz?39:15))+'…':l;}}};
+      callback:function(v){const l=this.getLabelForValue(v);
+        if(monthly&&isYM(l))return horiz?monthAbbr(l)+' '+l.slice(0,4):[monthAbbr(l),' ']; // la 2ª línea reserva el sitio del año
+        return l.length>(horiz?40:16)?l.slice(0,(horiz?39:15))+'…':l;}}};
+    if(monthly){ opts.plugins.yr={on:!horiz,ink:ink2,line};
+      opts.plugins.tooltip.callbacks.title=items=>{const l=items[0]?.label||'';return isYM(l)?monthAbbr(l)+' '+l.slice(0,4):l;}; }
     const val={beginAtZero:true,grid:{color:line,drawTicks:false},border:{display:false},ticks:{color:muted,font:axisFont,padding:6,maxTicksLimit:6,callback:v=>fmt(v)}};
     if(horiz){opts.scales={x:{...val,stacked},y:{...cat,stacked}};}
     else opts.scales={x:{...cat,stacked},y:{...val,stacked}};
@@ -1720,7 +1748,7 @@ function autoType(){ const d=state.dims[state.builder.dim]; if(!d)return; state.
 function syncBuilder(){
   const b=state.builder, D=state.dims, keys=Object.keys(D);
   $('#b-dim').innerHTML=keys.map(k=>`<option value="${esc(k)}"${k===b.dim?' selected':''}>${esc(D[k].label)}</option>`).join('');
-  $('#b-split').innerHTML='<option value="">Sin desglose</option>'+keys.filter(k=>k!==b.dim&&D[k].distinct<=40).map(k=>`<option value="${esc(k)}"${k===b.split?' selected':''}>${esc(D[k].label)}</option>`).join('');
+  $('#b-split').innerHTML='<option value="">Sin desglose</option>'+keys.filter(k=>k!==b.dim&&(D[k].distinct<=40||k===nameOf('reaction'))).map(k=>`<option value="${esc(k)}"${k===b.split?' selected':''}>${esc(D[k].label)}</option>`).join('');
   $('#b-measure').innerHTML=Object.entries(MEASURES).filter(([k])=>k!=='reports'||hasCase()).map(([k,v])=>`<option value="${k}"${k===b.measure?' selected':''}>${v}</option>`).join('');
   $('#b-top').value=String(b.top); $$('#b-type button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===b.type));
 }
