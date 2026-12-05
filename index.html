@@ -420,6 +420,67 @@ details.md-det[open]>summary svg{transform:rotate(90deg)}
 .tl-tt .tl-dot-i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
 .tl-tt .tl-serious{color:#DC2626;font-weight:600}
 .tl-tt .tl-rams{color:var(--muted);font-size:11.5px}
+/* ---------- periodo de análisis, KPIs n · % y notas de tabla ---------- */
+.per-ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.per-ctl label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--rail-2)}
+.per-ctl select{background:var(--rail);border:1px solid var(--rail-line);border-radius:8px;padding:5px 6px;color:var(--rail-ink);font-size:12px;min-width:0}
+.per-note{margin:0;font-size:11.5px;color:var(--rail-2);line-height:1.4}
+.kpi b small{font-size:13px;font-weight:500;color:var(--muted);margin-left:6px;letter-spacing:0}
+.tbl-note{margin:6px 2px 0;font-size:11.5px;color:var(--muted)}
+.tools button[aria-pressed="true"]{color:var(--accent);background:var(--soft)}
+/* Preparar informe */
+.rpt{display:grid;gap:16px}
+.rpt-step h3{display:flex;align-items:center;gap:8px}
+.rpt-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent,var(--ink));color:var(--accent-ink,var(--panel));font-size:12px;font-weight:700}
+.rpt-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin-bottom:12px}
+.rpt-row label{font-size:12.5px;color:var(--ink2);font-weight:500}
+.rpt-row select,.rpt-row input[type=text]{display:block;margin-top:5px;padding:7px 9px;border:1px solid var(--line);background:var(--panel);border-radius:6px;color:var(--ink);min-width:200px}
+.rpt-row .cap{margin:0 0 8px;color:var(--muted);font-size:12.5px}
+.rpt-btns{display:flex;flex-wrap:wrap;gap:8px}
+.rpt-file{cursor:pointer}
+.rpt-chk{display:flex;align-items:center;gap:6px;color:var(--ink)!important;margin-bottom:8px}
+.rpt-sec{border-top:1px solid var(--line);padding:12px 0 6px}
+.rpt-sec:first-child{border-top:0;padding-top:0}
+.rpt-sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:8px}
+.rpt-sec-h h4{margin:0;font-size:14px}
+.rpt-sec-h .cap{color:var(--muted);font-size:12px}
+.rpt-sec-h .btn{margin-left:auto}
+.rpt-blk{display:grid;grid-template-columns:auto 52px minmax(160px,1fr) auto auto;align-items:center;gap:4px 10px;padding:7px 8px;border-radius:6px}
+.rpt-blk:hover{background:var(--soft)}
+.rpt-blk.off .rpt-id,.rpt-blk.off .rpt-title,.rpt-blk.off .rpt-def{opacity:.5}
+.rpt-id{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.rpt-title{border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;padding:3px 6px;border-radius:5px;min-width:0}
+.rpt-title:hover,.rpt-title:focus{border-color:var(--line);background:var(--panel)}
+.rpt-kind{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.rpt-acts{display:flex;gap:4px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.rpt-acts button,.rpt-acts select{border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:5px;font-size:11.5px;padding:3px 7px}
+.rpt-acts button:disabled{opacity:.35}
+.rpt-acts button[aria-pressed="true"]{border-color:var(--accent,var(--ink));color:var(--accent,var(--ink));font-weight:600}
+.rpt-def{grid-column:3 / -1;font-size:12px;color:var(--muted);padding:0 6px}
+.rpt-def em{font-style:normal;color:var(--ink2)}
+.rpt-blk textarea{grid-column:3 / -1;width:100%;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;font-size:12.5px;padding:6px 8px;resize:vertical}
+.rpt-prods{margin:0 0 8px;padding:10px;border:1px dashed var(--line);border-radius:8px}
+.rpt-prods-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.rpt-prods-h .cap{margin-right:auto;color:var(--muted);font-size:12px}
+.rpt-pchips{display:flex;flex-wrap:wrap;gap:6px}
+.rpt-pchip{border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:999px;padding:3px 10px;font-size:12.5px}
+.rpt-pchip em{font-style:normal;color:var(--muted);margin-left:5px;font-size:11.5px}
+.rpt-pchip[aria-pressed="true"]{background:var(--accent,var(--ink));border-color:var(--accent,var(--ink));color:#fff}
+.rpt-pchip[aria-pressed="true"] em{color:#fff;opacity:.8}
+.rpt-none{color:var(--muted);font-size:12.5px;margin:0 0 6px}
+.rpt-instr{margin-top:10px}
+.rpt-instr summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink2)}
+.rpt-instr textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:12.5px/1.5 ui-monospace,Consolas,monospace;padding:8px}
+.rpt-sum{font-size:13px;color:var(--ink2);margin:4px 0 10px}
+.rpt-sum .w{color:#D97706}
+.rpt-pv{border-top:1px solid var(--line);padding:6px 0}
+.rpt-pv summary{cursor:pointer;font-size:13px}
+.rpt-pv summary em{font-style:normal;color:var(--ink2)}
+.rpt-st{font-size:11px;padding:1px 7px;border-radius:999px;margin-left:6px;border:1px solid var(--line);color:var(--muted)}
+.rpt-st.ok{color:#059669;border-color:#05966955}
+.rpt-st.warn{color:#D97706;border-color:#D9770655}
+.rpt-mini{max-height:260px;margin:6px 0 4px}
+@media (max-width:900px){.rpt-blk{grid-template-columns:auto 44px 1fr}.rpt-kind,.rpt-acts{grid-column:3 / -1;justify-content:flex-start}}
 </style>
 
 </head>
@@ -452,6 +513,16 @@ details.md-det[open]>summary svg{transform:rotate(90deg)}
       </div>
     </section>
 
+    <section aria-labelledby="h-per" id="per-sec" class="hide">
+      <h2 id="h-per">Periodo de análisis</h2>
+      <div class="per-ctl">
+        <label>Desde<select id="per-from" aria-label="Periodo desde"></select></label>
+        <label>Hasta<select id="per-to" aria-label="Periodo hasta"></select></label>
+      </div>
+      <div class="chips" id="per-quick" aria-label="Periodos rápidos"></div>
+      <p class="per-note" id="per-note"></p>
+    </section>
+
     <section aria-labelledby="h-filt">
       <h2 id="h-filt">Filtros</h2>
       <div id="filters"></div>
@@ -482,6 +553,7 @@ details.md-det[open]>summary svg{transform:rotate(90deg)}
       <button class="tab" role="tab" id="tab-alluvial" aria-selected="false" data-view="alluvial">Flujo Alluvial (RAWGraphs)</button>
       <button class="tab" role="tab" id="tab-meddra" aria-selected="false" data-view="meddra">Consultas MedDRA</button>
       <button class="tab" role="tab" id="tab-builder" aria-selected="false" data-view="builder">Constructor de gráficos</button>
+      <button class="tab" role="tab" id="tab-report" aria-selected="false" data-view="report">Preparar informe</button>
       <button class="tab" role="tab" id="tab-table" aria-selected="false" data-view="table">Tabla de datos</button>
     </div>
 
@@ -554,6 +626,16 @@ details.md-det[open]>summary svg{transform:rotate(90deg)}
             <span class="pill demo" id="prod-alert-count">0 registros</span>
           </div>
           <div class="table-scroll-sm" id="prod-alerts-table"></div>
+        </article>
+        <!-- Tarjeta 5: Sospecha de problema de calidad (solo si el producto tiene casos) -->
+        <article class="card wide hide" id="prod-quality-card">
+          <div class="card-head">
+            <div>
+              <h3>Sospecha de problema de calidad</h3>
+              <p class="card-sub" id="prod-quality-sub"></p>
+            </div>
+          </div>
+          <div class="table-scroll-sm" id="prod-quality-table"></div>
         </article>
       </div>
     </div>
@@ -721,6 +803,39 @@ details.md-det[open]>summary svg{transform:rotate(90deg)}
       </div>
     </div>
 
+    <!-- ================== VISTA: PREPARAR INFORME ================== -->
+    <div id="view-report" class="hide">
+      <div class="rpt">
+        <section class="card rpt-step" aria-labelledby="rpt-h1">
+          <header><div><h3 id="rpt-h1"><span class="rpt-n">1</span>Plantilla y periodo</h3><p class="cap">La plantilla guarda qué analizar, no los resultados: los números se recalculan con el Excel cargado. Se guarda en este navegador y se puede exportar o importar como JSON.</p></div></header>
+          <div class="rpt-row">
+            <label>Plantilla<select id="rpt-tpl"></select></label>
+            <label>Nombre<input id="rpt-name" type="text"></label>
+            <div class="rpt-btns"><button class="btn" id="rpt-dup">Duplicar</button><button class="btn" id="rpt-del">Eliminar</button><button class="btn" id="rpt-reset">Restablecer estándar</button><button class="btn" id="rpt-exp">Exportar JSON</button><label class="btn rpt-file">Importar JSON<input type="file" id="rpt-imp" accept=".json,application/json" hidden></label></div>
+          </div>
+          <div class="rpt-row">
+            <label>Periodo desde<select id="rpt-from"></select></label>
+            <label>hasta<select id="rpt-to"></select></label>
+            <p class="cap" id="rpt-per"></p>
+          </div>
+        </section>
+        <section class="card rpt-step" aria-labelledby="rpt-h2">
+          <header><div><h3 id="rpt-h2"><span class="rpt-n">2</span>Contenido</h3><p class="cap">Marca los análisis que entran en el informe, ajusta su título o tipo de gráfico y deja notas para el LLM. Los análisis estándar usan toda la base dentro del periodo (sin los filtros del panel); los personalizados conservan sus filtros.</p></div></header>
+          <div id="rpt-content"></div>
+          <details class="rpt-instr"><summary>Instrucciones para el LLM</summary><textarea id="rpt-instr" rows="12" aria-label="Instrucciones para el LLM"></textarea></details>
+        </section>
+        <section class="card rpt-step" aria-labelledby="rpt-h3">
+          <header><div><h3 id="rpt-h3"><span class="rpt-n">3</span>Vista previa y exportación</h3><p class="cap">El paquete ZIP contiene 00_INSTRUCCIONES_LLM.md, 01_DATOS.md, los CSV de cada tabla, las imágenes (PNG y SVG) y manifest.json. El LLM lee el Markdown y los CSV; las imágenes solo se adjuntan.</p></div></header>
+          <div class="rpt-row">
+            <label class="rpt-chk"><input type="checkbox" id="rpt-pseudo" checked> Seudonimizar pacientes (P01, P02…)</label>
+            <label class="rpt-chk"><input type="checkbox" id="rpt-svg" checked> Incluir SVG de alluvial y línea de tiempo</label>
+            <div class="rpt-btns"><button class="btn" id="rpt-refresh">Actualizar vista previa</button><button class="btn primary" id="rpt-go">Generar paquete (ZIP)</button></div>
+          </div>
+          <div id="rpt-preview"></div>
+        </section>
+      </div>
+    </div>
+
     <div id="view-table" class="hide">
       <div class="tblwrap">
         <div class="bar"><span id="tbl-count" style="color:var(--ink2)"></span><button class="btn" id="btn-csv">Exportar CSV</button></div>
@@ -861,8 +976,9 @@ function loadDemo(){
 }
 function useSheet(i,resetFilters){
   state.sheetIdx=i; const s=state.sheets[i]; state.map=detectMap(s.headers);
-  if(resetFilters){state.filters={};state.charts=[];}
-  processData(); buildFilters(); buildMapUI(); resetBuilder(); defaultCharts(); renderAll(true);
+  if(resetFilters){state.filters={};state.charts=[];state.period={from:null,to:null};}
+  if(state.report)state.report.products=null;
+  processData(); buildPeriodUI(); buildFilters(); buildMapUI(); resetBuilder(); defaultCharts(); renderAll(true);
 }
 
 /* ======================= limpieza y modelo ======================= */
@@ -973,8 +1089,8 @@ const nameOf=r=>state.map[r]!=null?state.sheets[state.sheetIdx].headers[state.ma
 
 /* ======================= pacientes, casos y versiones (hoja VERSIONES) ======================= */
 // Columnas de nivel caso que se agregan a cada fila RAM: así responden a los filtros, al constructor y a la tabla.
-const DC={patient:'Paciente',sex:'Sexo',age:'Edad',ageGroup:'Grupo etario',sev:'Gravedad (caso)',outcome:'Desenlace final',crit:'Criterio de seriedad',fu:'N° de seguimientos'};
-const DEMO_DIMS=[DC.patient,DC.sex,DC.ageGroup,DC.sev,DC.outcome,DC.crit,DC.fu];
+const DC={patient:'Paciente',sex:'Sexo',age:'Edad',ageGroup:'Grupo etario',sev:'Gravedad (caso)',outcome:'Desenlace final',crit:'Criterio de seriedad',fu:'N° de seguimientos',ser:'Seriedad (caso)'};
+const DEMO_DIMS=[DC.patient,DC.sex,DC.ageGroup,DC.sev,DC.outcome,DC.crit,DC.fu,DC.ser];
 const caseKey=s=>String(s??'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 function isVersionSheet(s){ const h=s.headers.map(norm); return h.includes('id paciente')&&h.includes('desenlace')&&(h.includes('v')||h.includes('version')); }
 function xlDate(v){
@@ -1023,7 +1139,7 @@ function buildCaseModel(){
     const c=cases.get(rk);
     if(c&&ramK&&r[ramK]) c.rams.push({name:r[ramK],v:vK?parseInt(r[vK],10)||1:1});
     r[DC.patient]=c?c.patient:null; r[DC.sex]=c?tv(c.sex):null; r[DC.age]=c&&c.age!=null?String(c.age):null; r[DC.ageGroup]=c?ageGroup(c.age):null;
-    r[DC.sev]=c?tv(c.severity):null; r[DC.outcome]=c?tv(c.outcome):null; r[DC.crit]=c?(c.serious?tv(c.crit):'No serio'):null; r[DC.fu]=c?String(c.nFU):null;
+    r[DC.sev]=c?tv(c.severity):null; r[DC.outcome]=c?tv(c.outcome):null; r[DC.crit]=c?(c.serious?tv(c.crit):'No serio'):null; r[DC.fu]=c?String(c.nFU):null; r[DC.ser]=c?(c.serious?'Serio':'No serio'):null;
   }
   for(const k of Object.values(DC)) if(!state.cols.includes(k)) state.cols.push(k);
   state.model={cases,patients,nVersions:nV,
@@ -1033,8 +1149,8 @@ function buildCaseModel(){
 
 const DEMO_CHARTS=[
   {id:'dm-out',dim:DC.outcome,type:'donut',title:'Casos según desenlace final'},
-  {id:'dm-sev',dim:DC.sev,type:'bar',title:'Casos según gravedad'},
-  {id:'dm-crit',dim:DC.crit,type:'hbar',title:'Casos según seriedad y criterio de desenlace grave'},
+  {id:'dm-sev',dim:DC.sev,split:DC.ser,type:'bar',title:'Casos según gravedad y seriedad'},
+  {id:'dm-crit',dim:DC.crit,type:'hbar',title:'Criterios de gravedad en los casos graves / serios',custom:critData,emptyMsg:'Ningún caso grave o serio en la selección.'},
   {id:'dm-fu',dim:DC.fu,type:'bar',title:'Casos según número de seguimientos'},
   {id:'dm-sex',dim:DC.sex,type:'donut',title:'Casos según sexo'},
   {id:'dm-age',dim:DC.ageGroup,type:'bar',title:'Casos según grupo etario'},
@@ -1048,15 +1164,23 @@ function renderDemographics(rows){
   const cs=[...keys].map(k=>M.cases.get(k)), pats=new Set(cs.map(c=>c.patient)), n=cs.length||1;
   const multi=[...pats].filter(p=>M.patients.get(p).cases.length>1).length, withFU=cs.filter(c=>c.nFU>0).length, totFU=cs.reduce((a,c)=>a+c.nFU,0);
   $('#demo-subline').textContent=`${fmt(cs.length)} casos de ${fmt(pats.size)} pacientes según los filtros activos · se usa el último estado de cada caso (hoja «${state.verSheet.name}»)`;
-  const K=[[fmt(cs.length),'Casos'],[fmt(pats.size),'Pacientes'],[fmt(multi),'Pacientes con más de un caso'],[pctf(100*withFU/n),`Casos con seguimiento (${fmt(withFU)})`],
-    [(totFU/n).toFixed(1).replace('.',','),`Seguimientos por caso (total ${fmt(totFU)})`],[fmt(cs.filter(c=>c.serious).length),'Casos serios'],[fmt(cs.filter(c=>c.mortal).length),'Casos con desenlace mortal']];
+  const nS=cs.filter(c=>c.serious).length, nM=cs.filter(c=>c.mortal).length, sm=(a,b)=>`${fmt(a)}<small>${pct1(a,b)}</small>`;
+  const K=[[fmt(cs.length),'Casos'],[fmt(pats.size),'Pacientes'],[sm(multi,pats.size),'Pacientes con más de un caso'],[sm(withFU,cs.length),'Casos con seguimiento'],
+    [(totFU/n).toFixed(1),`Seguimientos por caso (total ${fmt(totFU)})`],[sm(nS,cs.length),'Casos serios'],[sm(nM,cs.length),'Casos con desenlace mortal']];
   $('#demo-kpis').innerHTML=K.map(k=>`<div class="kpi"><b>${k[0]}</b><span>${esc(k[1])}</span></div>`).join('');
   const g=$('#demo-grid'); g.innerHTML='';
   for(const c of DEMO_CHARTS){
     if(!state.dims[c.dim]){ charts.get(c.id)?.destroy(); charts.delete(c.id); continue; }
-    const el=document.createElement('article'); el.className='card'; el.innerHTML=cardHTML(c,true); g.appendChild(el); wireCard(el,c); fillCard(el,c,rows);
+    const el=document.createElement('article'); el.className='card'; el.innerHTML=cardHTML(c,true); g.appendChild(el); wireCard(el,c); fillCard(el,c,rows,c.custom?c.custom(cs):undefined);
   }
   state._tlKeys=keys; renderTimeline(keys);
+}
+// 1.2: criterios de gravedad de los casos graves / serios. Un caso con varios criterios suma en cada uno; % sobre los casos graves.
+function critData(cs){
+  const ser=cs.filter(c=>c.serious), m=new Map();
+  for(const c of ser) for(const k of new Set(String(c.crit).split(/\s*;\s*/).filter(Boolean).map(x=>tidy(x)))) m.set(k,(m.get(k)||0)+1);
+  const labels=[...m.keys()].sort((a,b)=>m.get(b)-m.get(a));
+  return {labels,series:[{name:'Casos',data:labels.map(l=>m.get(l))}],split:'',meta:`${fmt(ser.length)} casos graves / serios · un caso puede tener varios criterios`,total:ser.length,all:labels.length,grand:ser.length,cum:null,measureUsed:'reports',ordered:false};
 }
 
 /* ---------- línea de tiempo: pacientes con más de un caso ---------- */
@@ -1081,19 +1205,12 @@ function tlTipHtml(c){
     (lastC!==c?`<div class="tl-meta" style="margin-top:4px">Último desenlace del paciente: ${esc(lastC.outcome?tidy(lastC.outcome):NODATA)} (${esc(lastC.code)}, ${fmtDate(lastC.end)})</div>`:'')+
     (names.length?`<div class="tl-rams">RAM (${names.length}): ${esc(names.slice(0,6).join(', '))}${names.length>6?'…':''}</div>`:'');
 }
-function renderTimeline(keys){
-  const M=state.model, box=$('#tl-chart'); tlTip(null);
-  const pats=[...M.patients.values()].filter(p=>p.cases.length>1&&p.cases.some(c=>keys.has(c.key)))
-    .sort((a,b)=>b.cases.length-a.cases.length||(a.cases[0].start||0)-(b.cases[0].start||0));
-  const all=pats.flatMap(p=>p.cases), dimmed=all.some(c=>!keys.has(c.key));
-  $('#tl-sub').textContent=pats.length?`${fmt(pats.length)} pacientes · ${fmt(all.length)} casos · cada punto es un caso en su fecha de notificación inicial y la barra llega a su último seguimiento. Pasa el cursor por un punto para ver el detalle.`:'';
-  const outs=[...new Set(all.map(c=>c.outcome?tidy(c.outcome):NODATA))].sort((a,b)=>{const ia=OUT_ORDER.indexOf(norm(a)),ib=OUT_ORDER.indexOf(norm(b));return (ia<0?99:ia)-(ib<0?99:ib);});
-  $('#tl-legend').innerHTML=pats.length?outs.map(o=>`<span><i style="background:${outColor(o)}"></i>${esc(o)}</span>`).join('')+
-    `<span><i class="ring"></i>Caso serio</span><span><i class="fu"></i>Seguimiento</span>${dimmed?'<span><i style="background:var(--muted);opacity:.3"></i>Fuera de los filtros</span>':''}${pats.some(p=>p.probable)?'<span>* vínculo de paciente probable</span>':''}`:'';
-  if(!pats.length){ box.innerHTML='<div class="tl-empty">Ningún paciente con más de un caso en la selección actual.</div>'; return; }
+// SVG de la línea de tiempo (pantalla y exportación); idOf permite seudonimizar al paciente
+function tlSvg(pats,keys,Wb,idOf){
+  const all=pats.flatMap(p=>p.cases);
   const ts=all.flatMap(c=>[c.start,c.end]).filter(Boolean).map(Number);
-  if(!ts.length){ box.innerHTML='<div class="tl-empty">Los casos no tienen fechas válidas.</div>'; return; }
-  const DAY=864e5, W=Math.max(680,box.clientWidth||900), LW=168, R=28, TOP=30, LH=44, H=TOP+pats.length*LH+6;
+  if(!ts.length)return null;
+  const DAY=864e5, W=Math.max(680,Wb||900), LW=168, R=28, TOP=30, LH=44, H=TOP+pats.length*LH+6;
   let lo=Math.min(...ts), hi=Math.max(...ts); if(hi-lo<30*DAY){const m=(lo+hi)/2; lo=m-15*DAY; hi=m+15*DAY;}
   const pad=(hi-lo)*0.04; lo-=pad; hi+=pad;
   const X=t=>LW+(t-lo)/(hi-lo)*(W-LW-R);
@@ -1109,7 +1226,7 @@ function renderTimeline(keys){
     s+=`<line x1="${x}" x2="${x}" y1="${TOP-6}" y2="${H}" stroke="${line}"/><text x="${x}" y="${TOP-12}" font-size="11" fill="${muted}" text-anchor="middle">${step>=12?d.getUTCFullYear():MONTHS[d.getUTCMonth()]+' '+String(d.getUTCFullYear()).slice(2)}</text>`; }
   pats.forEach((p,i)=>{
     const yc=TOP+i*LH+LH/2, f=p.cases[0], l=p.cases[p.cases.length-1];
-    s+=`<text x="10" y="${yc+4}" font-size="12.5" fill="${ink}" font-weight="600">${esc(p.id)}${p.probable?'*':''}<tspan font-weight="400" fill="${muted}"> · ${p.cases.length} casos</tspan></text>`;
+    s+=`<text x="10" y="${yc+4}" font-size="12.5" fill="${ink}" font-weight="600">${esc(idOf?idOf(p.id):p.id)}${p.probable?'*':''}<tspan font-weight="400" fill="${muted}"> · ${p.cases.length} casos</tspan></text>`;
     if(f.start&&l.end) s+=`<line x1="${X(+f.start)}" x2="${X(+l.end)}" y1="${yc}" y2="${yc}" stroke="${line}" stroke-width="2"/>`;
     let prevX=-99, off=0;
     for(const c of p.cases){
@@ -1125,7 +1242,21 @@ function renderTimeline(keys){
       s+=`<circle class="tl-dot" cx="${x}" cy="${yy}" r="7" fill="${col}" stroke="${panel}" stroke-width="2"/></g>`;
     }
   });
-  box.innerHTML=s+'</svg>';
+  return s+'</svg>';
+}
+function renderTimeline(keys){
+  const M=state.model, box=$('#tl-chart'); tlTip(null);
+  const pats=[...M.patients.values()].filter(p=>p.cases.length>1&&p.cases.some(c=>keys.has(c.key)))
+    .sort((a,b)=>b.cases.length-a.cases.length||(a.cases[0].start||0)-(b.cases[0].start||0));
+  const all=pats.flatMap(p=>p.cases), dimmed=all.some(c=>!keys.has(c.key));
+  $('#tl-sub').textContent=pats.length?`${fmt(pats.length)} pacientes · ${fmt(all.length)} casos · cada punto es un caso en su fecha de notificación inicial y la barra llega a su último seguimiento. Pasa el cursor por un punto para ver el detalle.`:'';
+  const outs=[...new Set(all.map(c=>c.outcome?tidy(c.outcome):NODATA))].sort((a,b)=>{const ia=OUT_ORDER.indexOf(norm(a)),ib=OUT_ORDER.indexOf(norm(b));return (ia<0?99:ia)-(ib<0?99:ib);});
+  $('#tl-legend').innerHTML=pats.length?outs.map(o=>`<span><i style="background:${outColor(o)}"></i>${esc(o)}</span>`).join('')+
+    `<span><i class="ring"></i>Caso serio</span><span><i class="fu"></i>Seguimiento</span>${dimmed?'<span><i style="background:var(--muted);opacity:.3"></i>Fuera de los filtros</span>':''}${pats.some(p=>p.probable)?'<span>* vínculo de paciente probable</span>':''}`:'';
+  if(!pats.length){ box.innerHTML='<div class="tl-empty">Ningún paciente con más de un caso en la selección actual.</div>'; return; }
+  const svg=tlSvg(pats,keys,box.clientWidth);
+  if(!svg){ box.innerHTML='<div class="tl-empty">Los casos no tienen fechas válidas.</div>'; return; }
+  box.innerHTML=svg;
   $$('.tl-case',box).forEach(g=>{
     const c=M.cases.get(g.dataset.k);
     g.addEventListener('mousemove',e=>tlTip(e,tlTipHtml(c)));
@@ -1203,10 +1334,45 @@ function textOn(hex){
 }
 
 /* ======================= agregación ======================= */
-function filteredRows(){
+// Filtros del panel sin el periodo de análisis (base del acumulado histórico)
+function filteredRowsNoPeriod(){
   const fk=Object.keys(state.filters).filter(k=>state.filters[k].size);
   if(!fk.length)return state.rows;
   return state.rows.filter(r=>fk.every(k=>state.filters[k].has(r[k]??NODATA)));
+}
+function filteredRows(){ return applyPeriod(filteredRowsNoPeriod()); }
+
+/* ---------- periodo de análisis ---------- */
+// Clave temporal: 'Periodo' (AAAA-MM) si hay año y mes; si no, el año. Comparación por texto (AAAA-MM ordena bien).
+const perKey=()=>state.cols.includes('Periodo')?'Periodo':nameOf('year');
+function inPeriod(v,P=state.period){ if(!P||(!P.from&&!P.to))return true; if(v==null)return false; return (!P.from||v>=P.from)&&(!P.to||v<=P.to); }
+function applyPeriod(rows,P=state.period){ const k=perKey(); if(!k||!P||(!P.from&&!P.to))return rows; return rows.filter(r=>inPeriod(r[k],P)); }
+const periodActive=()=>!!(state.period&&(state.period.from||state.period.to));
+function periodLabel(P=state.period){
+  const vals=periodValues(); if(!vals.length)return '';
+  const a=P?.from||vals[0], b=P?.to||vals[vals.length-1], f=v=>{const [y,m]=String(v).split('-'); return m?MONTHS[+m-1]+' '+y:y;};
+  return a===b?f(a):`${f(a)} – ${f(b)}`;
+}
+function periodValues(){ const k=perKey(); if(!k)return []; return [...new Set(state.rows.map(r=>r[k]).filter(v=>v!=null&&/^\d{4}(-\d{2})?$/.test(v)))].sort(); }
+function buildPeriodUI(){
+  const vals=periodValues(), sec=$('#per-sec'); sec.classList.toggle('hide',vals.length<2);
+  const P=state.period||(state.period={from:null,to:null});
+  const lab=v=>{const [y,m]=String(v).split('-'); return m?MONTHS[+m-1]+' '+y:y;};
+  $('#per-from').innerHTML='<option value="">Desde el inicio</option>'+vals.map(v=>`<option value="${v}"${v===P.from?' selected':''}>${lab(v)}</option>`).join('');
+  $('#per-to').innerHTML='<option value="">Hasta el final</option>'+vals.map(v=>`<option value="${v}"${v===P.to?' selected':''}>${lab(v)}</option>`).join('');
+  const last=vals[vals.length-1]||'', monthly=/-/.test(last), Q=[['Todo',null,null]];
+  if(monthly){ const back=n=>{let [y,m]=last.split('-').map(Number); m-=n-1; while(m<1){m+=12;y--;} return y+'-'+String(m).padStart(2,'0');};
+    Q.push(['Últimos 6 meses',back(6),last],['Últimos 12 meses',back(12),last]); }
+  const years=[...new Set(vals.map(v=>v.slice(0,4)))].slice(-3).reverse();
+  years.forEach(y=>{ const inY=vals.filter(v=>v.startsWith(y)); Q.push(['Año '+y,inY[0],inY[inY.length-1]]); });
+  $('#per-quick').innerHTML=Q.map(([l,f,t])=>`<button class="chip" data-f="${f||''}" data-t="${t||''}" aria-pressed="${(P.from||'')===(f||'')&&(P.to||'')===(t||'')}">${esc(l)}</button>`).join('');
+  $('#per-note').textContent=periodActive()?`Periodo activo: ${periodLabel()}. El acumulado histórico cuenta desde el primer registro.`:'Sin periodo: se analiza toda la base.';
+}
+function setPeriod(from,to){
+  if(from&&to&&from>to)[from,to]=[to,from];
+  const vals=periodValues(); // se ajusta a los meses presentes en los datos
+  if(from)from=vals.find(v=>v>=from)||from; if(to)to=[...vals].reverse().find(v=>v<=to)||to;
+  state.period={from:from||null,to:to||null}; buildPeriodUI(); renderAll(false);
 }
 function periodRange(labels){
   const ls=labels.filter(x=>/^\d{4}-\d{2}$/.test(x)).sort(); if(!ls.length)return labels;
@@ -1256,7 +1422,27 @@ function aggregate(rows,cfg){
   const series=serNames.map(sn=>({name:sn==='_'?MEASURES[useRep?'reports':'reactions']:sn,
     data:cats.map(c=>{const e=cells.get(c)?.get(sn);return e?val(e):0;})}));
   const total=cats.reduce((a,c)=>a+(ctot.get(c)||0),0);
-  return {labels:cats,series,split,meta,total,all,measureUsed:useRep?'reports':'reactions',ordered};
+  // total general de la medida (denominador de los %): casos únicos o RAM de todas las filas recibidas
+  const grand=useRep?new Set(rows.map(r=>r[caseK]).filter(v=>v!=null)).size:rows.length;
+  const cum=cfg.cum&&isTimeDim(cfg.dim)?cumulativeFor(cfg,cats,useRep):null;
+  return {labels:cats,series,split,meta,total,all,grand,cum,measureUsed:useRep?'reports':'reactions',ordered};
+}
+const isTimeDim=k=>!!k&&(k==='Periodo'||k===nameOf('year'));
+// Acumulado histórico por etiqueta temporal: cuenta desde el primer registro del dataset, con los filtros activos pero sin el periodo
+function cumulativeFor(cfg,cats,useRep){
+  const caseK=nameOf('case'), first=new Map(); let i=0;
+  for(const r of (cfg.cumBase||filteredRowsNoPeriod())){ const lab=r[cfg.dim]; if(lab==null)continue; const u=useRep?r[caseK]:i++; if(u==null)continue;
+    const f=first.get(u); if(f==null||lab<f)first.set(u,lab); }
+  const fs=[...first.values()].sort(); let j=0;
+  return cats.map(c=>{ if(c===NODATA||c===OTHER)return null; while(j<fs.length&&fs[j]<=c)j++; return j; });
+}
+// Tabla de un resultado de aggregate(): n, % del total y acumulado (la usan las tarjetas y la exportación)
+function dataTable(c,data){
+  const dimL=state.dims[c.dim]?.label||c.dim, mL=MEASURES[data.measureUsed], g=data.grand||1;
+  const tot=i=>data.series.reduce((a,s)=>a+s.data[i],0);
+  const headers=[dimL].concat(data.split?data.series.map(s=>s.name).concat(['Total']):[mL]).concat(['% del total']).concat(data.cum?['Acumulado histórico']:[]);
+  const rows=data.labels.map((l,i)=>[l].concat(data.split?data.series.map(s=>s.data[i]).concat([tot(i)]):[tot(i)]).concat([pct1(tot(i),g)]).concat(data.cum?[data.cum[i]??'']:[]));
+  return {headers,rows,note:`% sobre ${fmt(data.grand)} ${data.measureUsed==='reports'?'reportes únicos':'reacciones'}`};
 }
 
 /* ======================= gráficos ======================= */
@@ -1267,9 +1453,9 @@ const vlPlugin={id:'vl',afterDatasetsDraw(ch,_,o){
     const ds=ch.data.datasets[0], tot=ds.data.reduce((a,b)=>a+b,0)||1; ctx.textAlign='center';
     ch.getDatasetMeta(0).data.forEach((arc,i)=>{ const p=ds.data[i]/tot; if(p<0.06)return; const pos=arc.tooltipPosition();
       ctx.fillStyle=textOn(ds.backgroundColor[i]); ctx.fillText(Math.round(p*100)+'%',pos.x,pos.y); });
-  } else if(t==='bar'&&ch.data.datasets.length===1){
+  } else if(t==='bar'&&ch.data.datasets.filter(d=>!d._cum).length===1){
     const horiz=ch.options.indexAxis==='y', ds=ch.data.datasets[0]; ctx.fillStyle=o.ink;
-    ch.getDatasetMeta(0).data.forEach((b,i)=>{ const v=ds.data[i]; if(!v&&v!==0)return; const txt=fmt(v);
+    ch.getDatasetMeta(0).data.forEach((b,i)=>{ const v=ds.data[i]; if(!v&&v!==0)return; const txt=fmt(v)+(o.pct?` (${pctf(100*v/o.pct)})`:'');
       if(horiz){ctx.textAlign='left';ctx.fillText(txt,b.x+6,b.y);} else {ctx.textAlign='center';ctx.fillText(txt,b.x,b.y-9);} });
   } else if(t==='line'&&ch.data.datasets.length===1){
     const ds=ch.data.datasets[0], mx=Math.max(...ds.data); if(mx>0){ const i=ds.data.indexOf(mx), p=ch.getDatasetMeta(0).data[i];
@@ -1296,7 +1482,7 @@ function buildChart(canvas,cfg,data){
   const horiz=cfg.type==='hbar';
   const axisFont={family:'Inter,"Segoe UI",Roboto,system-ui,sans-serif',size:11.5};
   const opts={
-    responsive:true,maintainAspectRatio:false,animation:reduceMotion?false:{duration:state._noAnim?0:420},
+    responsive:!cfg._export,maintainAspectRatio:false,animation:reduceMotion||cfg._export?false:{duration:state._noAnim?0:420},devicePixelRatio:cfg._export?2:undefined,
     indexAxis:horiz?'y':'x',layout:{padding:{top:type==='bar'&&!horiz||type==='line'?18:4,right:horiz?36:6}},
     plugins:{
       legend:{display:type==='doughnut'||data.series.length>1,position:type==='doughnut'?'right':'bottom',
@@ -1308,15 +1494,23 @@ function buildChart(canvas,cfg,data){
             return ' '+(c.dataset.label&&type!=='doughnut'&&data.series.length>1?c.dataset.label+': ':'')+fmt(v)+(tot?` (${pctf(100*v/tot)})`:'');},
           footer:items=>stacked&&items.length>1?'Total: '+fmt(items.reduce((a,c)=>a+(horiz?c.parsed.x:c.parsed.y),0)):''
         }},
-      vl:{on:(!split||type==='doughnut')&&data.labels.length<=14||type==='line'&&!split,ink:ink2}
+      vl:{on:(!split||type==='doughnut')&&data.labels.length<=14||type==='line'&&!split&&!data.cum,ink:ink2,pct:cfg.pct&&!split&&type==='bar'?data.grand:0}
     }
   };
+  // 1.1: línea acumulada (histórico desde el primer registro) sobre un eje secundario
+  if(data.cum&&type!=='doughnut'&&!horiz){
+    const cc=PAL[isDark()?'dark':'light'][1];
+    datasets.push({_cum:true,type:'line',label:'Acumulado histórico',data:data.cum,yAxisID:'y2',borderColor:cc,backgroundColor:cc,borderWidth:2,pointRadius:many>40?0:3,pointBackgroundColor:cc,pointBorderColor:panel,pointBorderWidth:1.5,tension:.2,fill:false,order:-1,stack:'cum'});
+    opts.plugins.legend.display=true;
+  }
   if(type!=='doughnut'){
     const cat={grid:{display:false},border:{color:line},ticks:{color:muted,font:axisFont,autoSkip:!horiz,maxRotation:0,
       callback:function(v){const l=this.getLabelForValue(v);return l.length>(horiz?40:16)?l.slice(0,(horiz?39:15))+'…':l;}}};
     const val={beginAtZero:true,grid:{color:line,drawTicks:false},border:{display:false},ticks:{color:muted,font:axisFont,padding:6,maxTicksLimit:6,callback:v=>fmt(v)}};
     if(horiz){opts.scales={x:{...val,stacked},y:{...cat,stacked}};}
     else opts.scales={x:{...cat,stacked},y:{...val,stacked}};
+    if(data.cum&&!horiz) opts.scales.y2={beginAtZero:true,position:'right',grid:{display:false},border:{display:false},ticks:{color:muted,font:axisFont,maxTicksLimit:6,callback:v=>fmt(v)},
+      title:{display:true,text:'Acumulado',color:muted,font:{...axisFont,size:11}}};
   } else { opts.cutout='62%'; }
   return new Chart(canvas,{type,data:{labels:data.labels,datasets},options:opts});
 }
@@ -1329,23 +1523,29 @@ function cfgTitle(c){
 function cardHTML(c,big){
   return `<header><div><h3>${esc(cfgTitle(c))}</h3><p class="cap"></p></div>
   <div class="tools">${big?'':`<select aria-label="Tipo de gráfico" data-act="type">${Object.entries(typeName).map(([k,v])=>`<option value="${k}"${k===c.type?' selected':''}>${v}</option>`).join('')}</select>`}
+  ${isTimeDim(c.dim)?`<button data-act="cum" title="Mostrar u ocultar el acumulado histórico" aria-label="Acumulado histórico" aria-pressed="${!!c.cum}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M5 16l5-5 4 3 6-7"/></svg></button>`:''}
   <button data-act="table" title="Ver como tabla" aria-label="Ver como tabla"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></button>
+  ${c.custom||c.noReport?'':`<button data-act="report" title="Agregar al informe" aria-label="Agregar al informe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M12 12v6M9 15h6"/></svg></button>`}
   ${big?'':`<button data-act="edit" title="Editar en el constructor" aria-label="Editar en el constructor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button>`}
   <button data-act="png" title="Descargar imagen" aria-label="Descargar imagen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></button>
   ${big?'':`<button data-act="remove" title="Quitar del panel" aria-label="Quitar del panel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`}</div></header>
   <div class="plot"><canvas role="img"></canvas></div><div class="tbl hide"></div>`;
 }
-function fillCard(el,c,rows){
-  const data=aggregate(rows,c); const plot=$('.plot',el), tbl=$('.tbl',el), cv=$('canvas',el);
+function fillCard(el,c,rows,pre){
+  const data=pre||aggregate(rows,c); const plot=$('.plot',el), tbl=$('.tbl',el), cv=$('canvas',el);
   if(charts.has(c.id)){charts.get(c.id).destroy();charts.delete(c.id);}
   if(!data){plot.innerHTML='<div class="empty" style="height:100%;padding:20px">Esta columna ya no está disponible en los datos cargados.</div>';return;}
+  if(!data.labels.length){ $('.cap',el).textContent=''; plot.innerHTML=`<div class="empty" style="height:100%;padding:20px">${esc(c.emptyMsg||'Sin datos con los filtros actuales.')}</div>`; tbl.innerHTML=''; return; }
+  $('button[data-act="cum"]',el)?.setAttribute('aria-pressed',!!c.cum);
   const mLabel=MEASURES[data.measureUsed], capTxt=[mLabel,data.meta].filter(Boolean).join(' · ');
   $('.cap',el).textContent=capTxt;
   charts.set(c.id,buildChart(cv,c,data));
   cv.setAttribute('aria-label',`${cfgTitle(c)}. ${data.labels.slice(0,5).map((l,i)=>l+': '+fmt(data.series.reduce((a,s)=>a+s.data[i],0))).join('; ')}`);
-  // vista tabla
-  const hdr=['<th>'+esc(state.dims[c.dim].label)+'</th>'].concat(data.series.map(s=>'<th class="n">'+esc(data.split?s.name:mLabel)+'</th>'));
-  tbl.innerHTML='<table><thead><tr>'+hdr.join('')+'</tr></thead><tbody>'+data.labels.map((l,i)=>'<tr><td>'+esc(l)+'</td>'+data.series.map(s=>'<td class="n">'+fmt(s.data[i])+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  // vista tabla: n, % del total y acumulado
+  const T=dataTable(c,data);
+  tbl.innerHTML='<table><thead><tr>'+T.headers.map((h,i)=>`<th${i?' class="n"':''}>${esc(h)}</th>`).join('')+'</tr></thead><tbody>'+
+    T.rows.map(r=>'<tr>'+r.map((v,i)=>i?`<td class="n">${typeof v==='number'?fmt(v):esc(v)}</td>`:`<td>${esc(v)}</td>`).join('')+'</tr>').join('')+'</tbody></table>'+
+    `<p class="tbl-note">${esc(T.note)}</p>`;
 }
 function wireCard(el,c){
   el.addEventListener('click',e=>{
@@ -1353,6 +1553,8 @@ function wireCard(el,c){
     if(a==='remove'){ state.charts=state.charts.filter(x=>x.id!==c.id); charts.get(c.id)?.destroy(); charts.delete(c.id); el.remove(); }
     else if(a==='table'){ $('.plot',el).classList.toggle('hide'); $('.tbl',el).classList.toggle('hide'); }
     else if(a==='png') downloadPng(el,c);
+    else if(a==='cum'){ c.cum=!c.cum; if(c.cum&&c.type!=='bar'&&c.type!=='line')c.type='bar'; const sel=$('select[data-act="type"]',el); if(sel)sel.value=c.type; fillCard(el,c,filteredRows()); }
+    else if(a==='report') addToReport(c);
     else if(a==='edit'){ Object.assign(state.builder,{dim:c.dim,split:c.split||'',measure:c.measure,type:c.type,top:c.top}); syncBuilder(); setView('builder'); }
   });
   el.addEventListener('change',e=>{ if(e.target.dataset.act==='type'){ c.type=e.target.value; fillCard(el,c,filteredRows()); } });
@@ -1372,16 +1574,16 @@ function defaultCharts(){
   const D=state.dims, R=r=>nameOf(r), has=k=>k&&D[k];
   const P=[]; const add=(o)=>P.push({id:'c'+(++uid),measure:'reports',split:'',top:10,...o});
   const yK=R('year'), pK=has(D.Periodo&&'Periodo')?'Periodo':null;
-  if(pK&&D.Periodo.distinct>2) add({title:'Reportes por mes',dim:'Periodo',type:'line',wide:true});
+  if(pK&&D.Periodo.distinct>2) add({title:'Reportes por mes y acumulado histórico',dim:'Periodo',type:'bar',cum:true,wide:true});
   else if(has(yK)) add({title:'Reportes por año',dim:yK,type:'bar',wide:true});
   if(pK&&has(yK)) add({title:'Reportes por año',dim:yK,type:'bar'});
   if(has(R('seriousness'))) add({title:'Reportes según seriedad',dim:R('seriousness'),type:'donut'});
   if(has(R('product'))) add({title:'Productos con más reportes',dim:R('product'),split:has(R('seriousness'))?R('seriousness'):'',type:'hbar',wide:true});
   if(has(R('reaction'))) add({title:'Reacciones más frecuentes',dim:R('reaction'),measure:'reactions',type:'hbar'});
   if(has(R('severity'))) add({title:'Reacciones por gravedad',dim:R('severity'),measure:'reactions',type:'bar'});
-  if(has(R('listed'))) add({title:'Reacciones listadas y no listadas',dim:R('listed'),measure:'reactions',type:'donut'});
+  if(has(R('listed'))) add({title:'Reacciones listadas, no listadas y no aplica',dim:R('listed'),measure:'reactions',type:'donut'});
   if(has(R('soc'))) add({title:'Reacciones por sistema órgano-clase, según gravedad',dim:R('soc'),split:has(R('severity'))?R('severity'):'',measure:'reactions',type:'hbar',top:8,wide:true});
-  if(has(R('causality'))) add({title:'Reportes por categoría de causalidad',dim:R('causality'),type:'bar'});
+  if(has(R('causality'))) add({title:'Reacciones adversas por categoría de causalidad',dim:R('causality'),measure:'reactions',type:'bar',pct:true});
   if(!P.length){ const first=Object.keys(D).slice(0,3); first.forEach(k=>add({dim:k,measure:'reactions',type:D[k].distinct>6?'hbar':'donut'})); }
   state.charts=P;
 }
@@ -1393,27 +1595,43 @@ function renderAll(anim){
   if(state.view==='alluvial') renderAlluvialMacroView();
   if(state.view==='builder') renderBuilder();
   if(state.view==='meddra') renderMeddraView();
+  if(state.view==='report') renderReportView();
 }
 function repCount(rows,pred){ const k=nameOf('case'); if(!k)return rows.filter(pred||(()=>true)).length; const s=new Set(); for(const r of rows) if((!pred||pred(r))&&r[k]!=null)s.add(r[k]); return s.size; }
 function renderHeader(rows){
   const rep=repCount(rows), pk=nameOf('product'), np=pk?new Set(rows.map(r=>r[pk]).filter(Boolean)).size:0, yK=nameOf('year');
   const ys=yK?[...new Set(rows.map(r=>r[yK]).filter(Boolean))].sort():[];
   $('#headline').textContent=rows.length?(hasCase()?`${fmt(rows.length)} reacciones adversas en ${fmt(rep)} reportes`:`${fmt(rows.length)} registros analizados`):'Sin registros con los filtros actuales';
-  $('#subline').textContent=[np?`${fmt(np)} productos sospechosos`:'',ys.length?(ys.length>1?`años ${ys[0]}–${ys[ys.length-1]}`:`año ${ys[0]}`):'',state.source.demo?'Datos de prueba para la demostración':'Archivo: '+state.source.name].filter(Boolean).join(' · ');
+  $('#subline').textContent=[np?`${fmt(np)} productos sospechosos`:'',periodActive()?`periodo ${periodLabel()}`:ys.length?(ys.length>1?`años ${ys[0]}–${ys[ys.length-1]}`:`año ${ys[0]}`):'',state.source.demo?'Datos de prueba para la demostración':'Archivo: '+state.source.name].filter(Boolean).join(' · ');
   const p=$('#pill'); p.className='pill'+(state.source.demo?' demo':''); p.textContent=state.source.demo?'Datos de prueba':'Datos cargados';
 }
 function labelMatch(role,re){ const dm=state.dims[nameOf(role)]; return dm?dm.labels.find(l=>re.test(l)):null; }
-function renderKPIs(rows){
-  const rep=repCount(rows), K=[]; K.push([hasCase()?fmt(rep):fmt(rows.length),hasCase()?'Reportes únicos':'Registros']);
-  if(hasCase())K.push([fmt(rows.length),'Reacciones']);
-  const pk=nameOf('product'); if(pk)K.push([fmt(new Set(rows.map(r=>r[pk]).filter(Boolean)).size),'Productos']);
+// Columna de sospecha de problema de calidad (no tiene rol propio)
+const qualityKey=()=>state.cols.find(c=>/prob.*calidad|calidad/i.test(norm(c)))||null;
+const isYes=v=>v!=null&&/^(si|sí)$/i.test(String(v).trim());
+const pct1=(n,d)=>d?(Math.round(1000*n/d)/10).toFixed(1)+'%':'—';
+// Indicadores del encabezado (KPIs del panel y del informe). Casos sobre casos; RAM sobre RAM.
+function headerStats(rows,base){
+  const caseK=nameOf('case'), rep=repCount(rows), S={rep,ram:rows.length,items:[]};
+  const add=(key,label,n,d,unit)=>S.items.push({key,label,n,d,unit,pct:d!=null?pct1(n,d):null});
+  add('rep',hasCase()?'Reportes únicos (SRA)':'Registros',hasCase()?rep:rows.length,null,'casos');
+  if(hasCase()) add('ram','Reacciones adversas (RAM)',rows.length,null,'RAM');
+  if(periodActive()&&hasCase()){ // 1.1 acumulado histórico hasta el fin del periodo
+    const k=perKey(), to=state.period.to; const acc=repCount((base||filteredRowsNoPeriod()).filter(r=>r[k]!=null&&(!to||r[k]<=to)));
+    add('acc','Casos acumulados (histórico)',acc,null,'casos'); }
+  const pk=nameOf('product'); if(pk) add('prod','Productos',new Set(rows.map(r=>r[pk]).filter(Boolean)).size,null,'');
   const sK=nameOf('seriousness'), sv=labelMatch('seriousness',/^serio$/i);
-  if(sK&&sv)K.push([pctf(100*repCount(rows,r=>r[sK]===sv)/(rep||1)),'Reportes serios']);
-  const lK=nameOf('listed'), nl=labelMatch('listed',/^no$/i);
-  if(lK&&nl)K.push([pctf(100*rows.filter(r=>r[lK]===nl).length/(rows.length||1)),'Reacciones no listadas']);
-  const qK=state.cols.find(c=>/prob.*calidad|calidad/i.test(norm(c)));
-  if(qK){const yes=state.dims[qK]?.labels.find(l=>/^(si|sí)$/i.test(l)); if(yes)K.push([fmt(repCount(rows,r=>r[qK]===yes)),'Con sospecha de problema de calidad']);}
-  $('#kpis').innerHTML=K.map(k=>`<div class="kpi"><b>${k[0]}</b><span>${esc(k[1])}</span></div>`).join('');
+  if(sK&&sv&&hasCase()){ const ns=repCount(rows,r=>r[sK]===sv); add('ser','SRA serios',ns,rep,'casos'); add('noser','SRA no serios',rep-ns,rep,'casos'); }
+  const lK=nameOf('listed');
+  if(lK){ let si=0,no=0,ot=0; for(const r of rows){ const v=r[lK]; if(isYes(v))si++; else if(v!=null&&/^no$/i.test(v))no++; else ot++; }
+    add('lis','RAM listadas',si,rows.length,'RAM'); add('nolis','RAM no listadas',no,rows.length,'RAM');
+    if(ot) add('lisna','RAM no aplica / sin dato',ot,rows.length,'RAM'); }
+  const qK=qualityKey(); if(qK&&hasCase()) add('qual','SRA con sospecha de problema de calidad',repCount(rows,r=>isYes(r[qK])),rep,'casos');
+  return S;
+}
+function renderKPIs(rows){
+  const S=headerStats(rows);
+  $('#kpis').innerHTML=S.items.map(k=>`<div class="kpi"><b>${fmt(k.n)}${k.pct?`<small>${k.pct}</small>`:''}</b><span>${esc(k.label)}</span></div>`).join('');
 }
 function topOf(rows,key,measureRep){
   const caseK=nameOf('case'), m=new Map();
@@ -1509,7 +1727,8 @@ function syncBuilder(){
 function builderCfg(){ return {id:'builder',...state.builder}; }
 function renderBuilder(){
   const el=$('#bigcard'), c=builderCfg(); el.innerHTML=cardHTML(c,true);
-  el.onclick=e=>{const b=e.target.closest('button[data-act]'); if(!b)return; if(b.dataset.act==='table'){$('.plot',el).classList.toggle('hide');$('.tbl',el).classList.toggle('hide');} else if(b.dataset.act==='png')downloadPng(el,c);};
+  el.onclick=e=>{const b=e.target.closest('button[data-act]'); if(!b)return; const a=b.dataset.act; if(a==='table'){$('.plot',el).classList.toggle('hide');$('.tbl',el).classList.toggle('hide');} else if(a==='png')downloadPng(el,c);
+    else if(a==='report')addToReport(c); else if(a==='cum'){state.builder.cum=!state.builder.cum; if(state.builder.cum&&state.builder.type!=='bar'&&state.builder.type!=='line'){state.builder.type='bar';syncBuilder();} renderBuilder();}};
   fillCard(el,c,filteredRows());
 }
 function bindBuilder(){
@@ -1614,7 +1833,7 @@ function renderProductView() {
   const prodKey = nameOf('product');
   const socKey = nameOf('soc');
   const ramKey = nameOf('reaction');
-  const sevKey = nameOf('severity');
+  const sevKey = nameOf('severity') || (state.model ? DC.sev : null); // sin columna de gravedad por RAM se usa la del caso (hoja VERSIONES)
   const lisKey = nameOf('listed');
   const caseKey = nameOf('case');
   const causKey = nameOf('causality');
@@ -1676,31 +1895,26 @@ function renderProductView() {
   const repCases = caseKey ? new Set(pRows.map(r => r[caseKey]).filter(Boolean)).size : pRows.length;
   const totalCasesAll = repCount(rows);
 
-  // 1. KPIs del producto
+  // 1. KPIs del producto (n · %): casos sobre los casos del producto, RAM sobre las RAM del producto
+  const sm=(a,b)=>`${fmt(a)}<small>${pct1(a,b)}</small>`, isGrave=r=>String(r[sevKey]||'').toUpperCase()==='GRAVE';
   const pKPIs = [];
-  pKPIs.push([fmt(repCases), `Reportes únicos (${pctf(100 * repCases / (totalCasesAll || 1))} de la base)`]);
-  pKPIs.push([fmt(pRows.length), 'Reacciones adversas reportadas']);
-
-  // Tasa de seriedad
+  pKPIs.push([sm(repCases,totalCasesAll), 'Reportes únicos (% de la base)']);
+  pKPIs.push([sm(pRows.length,rows.length), 'Reacciones adversas (% de la base)']);
   const serKey = nameOf('seriousness');
   if (serKey) {
-    const serCount = pRows.filter(r => String(r[serKey]).toUpperCase() === 'SERIO').length;
-    pKPIs.push([pctf(100 * serCount / (pRows.length || 1)), `Reacciones serias (${fmt(serCount)})`]);
+    const isSer=r=>String(r[serKey]).toUpperCase()==='SERIO';
+    pKPIs.push([sm(repCount(pRows,isSer),repCases), 'Casos serios']);
+    pKPIs.push([sm(pRows.filter(isSer).length,pRows.length), 'RAM serias']);
   }
-
-  // Tasa de no listadas
   if (lisKey) {
     const noLisCount = pRows.filter(r => String(r[lisKey]).toUpperCase() === 'NO').length;
-    pKPIs.push([pctf(100 * noLisCount / (pRows.length || 1)), `No listadas (${fmt(noLisCount)} inesperadas)`]);
+    pKPIs.push([sm(noLisCount,pRows.length), 'RAM no listadas']);
   }
-
-  // Conteo de graves
-  if (sevKey) {
-    const gravCount = pRows.filter(r => String(r[sevKey]).toUpperCase() === 'GRAVE').length;
-    pKPIs.push([pctf(100 * gravCount / (pRows.length || 1)), `Reacciones graves (${fmt(gravCount)})`]);
-  }
-
+  if (sevKey) pKPIs.push([sm(repCount(pRows,isGrave),repCases), 'Casos graves']);
+  const qK=qualityKey(), qRows=qK?pRows.filter(r=>isYes(r[qK])):[];
+  if (qRows.length) pKPIs.push([sm(repCount(qRows),repCases), 'Casos con sospecha de problema de calidad']);
   $('#prod-kpis').innerHTML = pKPIs.map(k => `<div class="kpi"><b>${k[0]}</b><span>${esc(k[1])}</span></div>`).join('');
+  renderProdQuality(qRows, pRows, repCases);
 
   // 3. Gráfico Chart.js: RAMs más frecuentes según Listado
   if (ramKey) {
@@ -1798,6 +2012,19 @@ function renderProductView() {
   }
 }
 
+// 2.6: sospecha de problema de calidad del producto (la tarjeta solo aparece si hay casos)
+function renderProdQuality(qRows,pRows,repCases){
+  const card=$('#prod-quality-card'); if(!card)return;
+  card.classList.toggle('hide',!qRows.length); if(!qRows.length){ $('#prod-quality-table').innerHTML=''; return; }
+  const cK=nameOf('case'), rK=nameOf('reaction'), sK=nameOf('soc'), caK=nameOf('causality'), lK=nameOf('listed'), srK=nameOf('seriousness');
+  const ncK=state.cols.find(c=>/nombre comercial/.test(norm(c)));
+  const nq=repCount(qRows);
+  $('#prod-quality-sub').textContent=`${fmt(nq)} de ${fmt(repCases)} casos del producto (${pct1(nq,repCases)}) · ${fmt(qRows.length)} de ${fmt(pRows.length)} RAM (${pct1(qRows.length,pRows.length)})`;
+  const cols=[[cK,'Caso'],[ncK,'Nombre comercial'],[rK,'Reacción adversa'],[sK,'SOC'],[srK,'Seriedad'],[lK,'Listado'],[caK,'Causalidad']].filter(x=>x[0]);
+  $('#prod-quality-table').innerHTML='<table><thead><tr>'+cols.map(c=>`<th>${c[1]}</th>`).join('')+'</tr></thead><tbody>'+
+    qRows.map(r=>'<tr>'+cols.map(([k],i)=>`<td>${i?esc(r[k]??'—'):`<strong>${esc(r[k]??'—')}</strong>`}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
+}
+
 // ==================== FLUJO ALLUVIAL: PERFIL DE GENERACIÓN DE RAM (PRODUCTO → SOC) ====================
 const OTHER_PROD='Otros productos', OTHER_SOC='Otras SOC', SEP='\u0001';
 const ALV_THIRD=[['','Ninguna'],['seriousness','Seriedad'],['causality','Causalidad'],['severity','Gravedad'],['listed','Listado / no listado']];
@@ -1807,10 +2034,10 @@ const socShort=n=>SOC_BY_NAME.get(n)?.short||n;
 const clip=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
 
 // Agrega filas en flujos producto→SOC (y SOC→tercera columna, separados por producto)
-function alvModel(){
+function alvModel(rowsOverride){
   const A=state.alv, pK=nameOf('product'), sK=nameOf('soc'), cK=nameOf('case'), tK=A.third?nameOf(A.third):null;
   const byCase=A.measure==='reports'&&!!cK;
-  const rows=filteredRows().filter(r=>r[pK]!=null&&r[sK]!=null);
+  const rows=(rowsOverride||filteredRows()).filter(r=>r[pK]!=null&&r[sK]!=null);
   const add=(m,k,r)=>{let a=m.get(k); if(!a)m.set(k,a={n:0,c:new Set()}); a.n++; if(cK&&r[cK]!=null)a.c.add(r[cK]);};
   const val=a=>a?(byCase?a.c.size:a.n):0;
   const pAgg=new Map(), sAgg=new Map(), all=new Map();
@@ -1885,6 +2112,19 @@ function alvTip(e,html){
   t.style.left=Math.max(8,Math.min(e.clientX+14,innerWidth-t.offsetWidth-8))+'px'; t.style.top=Math.max(8,Math.min(e.clientY+14,innerHeight-t.offsetHeight-8))+'px';
 }
 
+// SVG del alluvial (pantalla y exportación)
+function alvSvg(M,Lo,title){
+  const ink=css('--ink'), muted=css('--muted'), halo=css('--panel');
+  let s=`<svg class="alluvial-svg" width="${Lo.W}" height="${Lo.H}" viewBox="0 0 ${Lo.W} ${Lo.H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(title)}" font-family="Inter, Segoe UI, Roboto, system-ui, sans-serif">`;
+  Lo.colX.forEach((x,i)=>{ const a=i===0?'end':'start', tx=i===0?x+12:x; s+=`<text x="${tx}" y="16" text-anchor="${a}" font-size="12" font-weight="600" fill="${ink}">${esc(Lo.titles[Lo.used[i][0].col])}</text>`; });
+  Lo.links.forEach((l,i)=>{ s+=`<path class="alluvial-ribbon" data-i="${i}" d="${l.d}" fill="${l.color}" fill-opacity=".42"/>`; });
+  Lo.nodes.forEach((n,i)=>{
+    const left=n.col===0, lx=left?n.x0-6:n.x1+6, name=n.col===1?socShort(n.name):n.name;
+    s+=`<g class="alv-n" data-n="${i}" style="cursor:pointer"><rect class="alluvial-node" x="${n.x0.toFixed(1)}" y="${n.y0.toFixed(1)}" width="${(n.x1-n.x0)}" height="${n.h.toFixed(1)}" rx="2" fill="${n.color}"/>`+
+      `<text x="${lx.toFixed(1)}" y="${(n.ly+3.8).toFixed(1)}" text-anchor="${left?'end':'start'}" font-size="12" fill="${ink}" paint-order="stroke" stroke="${halo}" stroke-width="3" stroke-linejoin="round">${esc(clip(name,n.col===1?40:28))}<tspan fill="${muted}" font-size="11"> ${fmt(n.m)}</tspan></text></g>`;
+  });
+  return s+'</svg>';
+}
 function renderAlluvialMacroView(){
   syncAlvControls();
   const A=state.alv, box=$('#alv-chart'), det=$('#alv-detail');
@@ -1897,15 +2137,7 @@ function renderAlluvialMacroView(){
   if(A.sel&&!Lo.nodes.some(n=>n.col===A.sel.col&&n.name===A.sel.name))A.sel=null;
   $('#alv-title').textContent='Perfil de RAM: producto sospechoso → SOC MedDRA'+(M.tK?' → '+Lo.titles[2].toLowerCase():'');
   $('#alv-sub').textContent=[`${fmt(M.total)} ${unit}`,`${fmt(new Set(M.rows.map(r=>r[M.pK])).size)} productos`,`${fmt(new Set(M.rows.map(r=>r[M.sK])).size)} SOC`,A.mode==='rel'?'cada producto escalado al 100 %':'altura proporcional al volumen'].join(' · ');
-  let s=`<svg class="alluvial-svg" viewBox="0 0 ${Lo.W} ${Lo.H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc($('#alv-title').textContent)}" font-family="Inter, Segoe UI, Roboto, system-ui, sans-serif">`;
-  Lo.colX.forEach((x,i)=>{ const a=i===0?'end':'start', tx=i===0?x+12:x; s+=`<text x="${tx}" y="16" text-anchor="${a}" font-size="12" font-weight="600" fill="${ink}">${esc(Lo.titles[Lo.used[i][0].col])}</text>`; });
-  Lo.links.forEach((l,i)=>{ s+=`<path class="alluvial-ribbon" data-i="${i}" d="${l.d}" fill="${l.color}" fill-opacity=".42"/>`; });
-  Lo.nodes.forEach((n,i)=>{
-    const left=n.col===0, lx=left?n.x0-6:n.x1+6, name=n.col===1?socShort(n.name):n.name;
-    s+=`<g class="alv-n" data-n="${i}" style="cursor:pointer"><rect class="alluvial-node" x="${n.x0.toFixed(1)}" y="${n.y0.toFixed(1)}" width="${(n.x1-n.x0)}" height="${n.h.toFixed(1)}" rx="2" fill="${n.color}"/>`+
-      `<text x="${lx.toFixed(1)}" y="${(n.ly+3.8).toFixed(1)}" text-anchor="${left?'end':'start'}" font-size="12" fill="${ink}" paint-order="stroke" stroke="${halo}" stroke-width="3" stroke-linejoin="round">${esc(clip(name,n.col===1?40:28))}<tspan fill="${muted}" font-size="11"> ${fmt(n.m)}</tspan></text></g>`;
-  });
-  box.innerHTML=s+'</svg>';
+  box.innerHTML=alvSvg(M,Lo,$('#alv-title').textContent);
   const P=(a,b)=>pctf(100*a/(b||1));
   $$('.alluvial-ribbon',box).forEach(p=>{ const l=Lo.links[+p.dataset.i];
     p.onmouseenter=e=>{ p.setAttribute('fill-opacity','.85');
@@ -2531,9 +2763,444 @@ function renderMdQuality(){
     tbl('SOC distinta a la del PT','La SOC registrada en la base no es ninguna de las SOC del PT en MedDRA',['PT','SOC en la base','SOC primaria del PT','RAM'],[...st.mis.values()].sort((a,b)=>b.n-a.n).map(e=>`<tr><td>${esc(e.pt.name)}</td><td>${esc(SOC_BY_CODE.get(e.soc)?.short||e.soc)}</td><td>${esc(socShort(e.pt.socName||''))}</td><td class="n">${fmt(e.n)}</td></tr>`));
 }
 
+/* ======================= informe: plantillas, bloques y exportación ======================= */
+// Un bloque es una receta (qué calcular), no un resultado: los números se recalculan con el Excel cargado.
+// Las columnas se guardan por rol (role:product), por patrón (match:nombre comercial), como '@time' o por su nombre (columnas derivadas).
+const RPT_KEY='fv-report-tpls', RPT_CUR='fv-report-cur';
+state.report={tpls:null,cur:'std',products:null,pseudo:true,svg:true};
+const ncKey=()=>state.cols.find(c=>/nombre comercial/.test(norm(c)))||null;
+function dimRef(k){ if(!k)return ''; for(const r of RK) if(nameOf(r)===k) return 'role:'+r; if(k===perKey())return '@time'; return k; }
+function dimKey(ref){
+  if(!ref)return '';
+  if(ref==='@time')return state.dims.Periodo?'Periodo':(nameOf('year')||'');
+  if(ref.startsWith('role:'))return nameOf(ref.slice(5))||'';
+  if(ref.startsWith('match:')){ const re=ref.slice(6); return state.cols.find(c=>norm(c).includes(re))||''; }
+  return ref;
+}
+const STD_INSTR=`Eres especialista en farmacovigilancia. Con la información de este paquete redacta el informe periódico de tendencias de sospechas de reacciones adversas (SRA) del titular de registro.
+
+Reglas:
+- Usa únicamente las cifras de 01_DATOS.md y de los CSV de la carpeta datos/. No inventes datos ni extrapoles fuera del periodo.
+- Expresa los indicadores como n y % (por ejemplo, «6 (15,4 %)») e indica el denominador: los indicadores de casos se calculan sobre los casos y los de RAM sobre las RAM.
+- Un caso (SRA) puede tener varias reacciones adversas (RAM); no sumes casos y RAM entre sí.
+- Las imágenes de la carpeta imagenes/ son solo para insertarlas en el apartado indicado; no extraigas cifras de ellas.
+- Los pacientes están seudonimizados (P01, P02…); no intentes reidentificarlos.
+- Si un análisis no tiene datos en el periodo, dilo en una frase y continúa.
+- Las «Notas para la redacción» son indicaciones del analista para ese apartado.
+- Redacta en español, en tono técnico y objetivo. Termina con Discusión y Conclusiones basadas solo en los resultados.`;
+const RPT_DEFS=[
+  ['Caso (SRA)','Reporte único identificado por su código de caso. Puede incluir varias RAM.'],
+  ['RAM','Cada reacción adversa notificada dentro de un caso (una fila de la base).'],
+  ['Caso serio','Caso con al menos una RAM marcada como SERIO (o con criterio de desenlace grave en la hoja de versiones).'],
+  ['Gravedad','Leve, moderada o grave, según el último estado del caso (hoja de versiones).'],
+  ['Listado','Si la RAM está descrita (SI) o no (NO) en la información del producto; «no aplica / sin dato» se muestra como tercera categoría.'],
+  ['Causalidad','Categoría de causalidad asignada a cada RAM; se cuenta por RAM, no por caso.'],
+  ['Acumulado histórico','Casos únicos desde el primer registro de la base hasta cada mes, sin aplicar el periodo.'],
+  ['Producto','Principio activo (producto sospechoso). El nombre comercial es un desglose dentro del producto.'],
+];
+const KIND_NAME={kpis:'Tabla de indicadores',chart:'Gráfico + tabla',crit:'Gráfico + tabla',timeline:'Línea de tiempo + tabla',prodSummary:'Tabla de indicadores',alluvial:'Alluvial + tabla por SOC',profile:'Tabla SOC → PT',quality:'Tabla (solo si hay casos)'};
+function stdTemplate(){
+  const B=(id,title,kind,o={})=>({id,title,kind,on:true,note:'',...o});
+  const C=(dim,measure,type,o={})=>({dim,split:'',measure,type,top:0,...o});
+  return {id:'std',name:'Estándar Alessa',instructions:STD_INSTR,sections:[
+    {id:'hdr',title:'Encabezado',blocks:[B('0','Indicadores del periodo','kpis',{def:'Casos (SRA) y RAM del periodo, serios y no serios, RAM listadas, no listadas y no aplica, y casos con sospecha de problema de calidad, en n y %.'})]},
+    {id:'gen',title:'1. Análisis generales',blocks:[
+      B('1.1','Casos notificados por mes y acumulado histórico','chart',{cfg:C('@time','reports','bar',{cum:true}),def:'Casos únicos por mes de notificación en el periodo. La línea es el acumulado histórico desde el primer registro de la base.'}),
+      B('1.2','Casos según gravedad y seriedad','chart',{cfg:C(DC.sev,'reports','bar',{split:DC.ser}),def:'Gravedad del último estado de cada caso, desglosada en serio y no serio.'}),
+      B('1.2.1','Criterios de gravedad en los casos serios','crit',{def:'Criterio de desenlace grave de los casos serios. Un caso con varios criterios suma en cada uno; % sobre los casos serios.'}),
+      B('1.3','RAM listadas, no listadas y no aplica','chart',{cfg:C('role:listed','reactions','donut')}),
+      B('1.4','RAM clasificadas por causalidad','chart',{cfg:C('role:causality','reactions','bar',{pct:true}),def:'Reacciones adversas por categoría de causalidad, en n y % del total de RAM del periodo.'}),
+      B('1.5','Productos con más reacciones adversas','chart',{cfg:C('role:product','reactions','hbar',{top:10})}),
+      B('1.6.1','Casos según sexo','chart',{cfg:C(DC.sex,'reports','donut')}),
+      B('1.6.2','Casos según grupo etario','chart',{cfg:C(DC.ageGroup,'reports','bar')}),
+      B('1.6.3','Casos según número de seguimientos','chart',{cfg:C(DC.fu,'reports','bar')}),
+      B('1.6.4','Pacientes con más de un caso','timeline',{def:'Pacientes con dos o más casos y al menos uno en el periodo: fechas, seguimientos, seriedad y desenlace.'}),
+    ]},
+    {id:'prod',title:'2. Análisis por producto',perProduct:true,blocks:[
+      B('2.1','Reportes y RAM del producto','prodSummary',{def:'Casos y RAM del producto en el periodo (y su % sobre la base), serios, listados, graves y con sospecha de calidad.'}),
+      B('2.1.1','Casos por nombre comercial','chart',{on:false,cfg:C('match:nombre comercial','reports','hbar'),def:'Casos del producto por nombre comercial, tal como figura en la base.'}),
+      B('2.2','RAM por SOC (alluvial producto → SOC)','alluvial',{def:'Flujo de las RAM del producto hacia cada SOC MedDRA, con tabla por SOC.'}),
+      B('2.3','RAM por causalidad','chart',{cfg:C('role:causality','reactions','bar',{pct:true})}),
+      B('2.4','RAM por seriedad (perfil SOC → PT)','profile',{by:'seriousness',def:'Cada SOC y sus PT con el número de RAM serias y no serias.'}),
+      B('2.5','RAM por listado (perfil SOC → PT)','profile',{by:'listed',def:'Cada SOC y sus PT con el número de RAM listadas, no listadas y no aplica.'}),
+      B('2.6','RAM con sospecha de problema de calidad','quality',{def:'Solo se incluye si el producto tiene casos con sospecha de problema de calidad en el periodo.'}),
+    ]},
+    {id:'cus',title:'3. Análisis personalizados',blocks:[]},
+  ]};
+}
+function rptLoad(){ try{ const j=JSON.parse(localStorage.getItem(RPT_KEY)||'null'); if(Array.isArray(j)&&j.length&&j.every(t=>t&&Array.isArray(t.sections)))return j; }catch(e){} return [stdTemplate()]; }
+function rptSave(){ try{ localStorage.setItem(RPT_KEY,JSON.stringify(state.report.tpls)); localStorage.setItem(RPT_CUR,state.report.cur); }catch(e){} }
+function rptTpl(){
+  const R=state.report;
+  if(!R.tpls){ R.tpls=rptLoad(); try{ R.cur=localStorage.getItem(RPT_CUR)||R.tpls[0].id; }catch(e){} }
+  return R.tpls.find(t=>t.id===R.cur)||R.tpls[0];
+}
+function cusSection(t){ let s=t.sections.find(x=>x.id==='cus'); if(!s){ s={id:'cus',title:'Análisis personalizados',blocks:[]}; t.sections.push(s); } return s; }
+// «Agregar al informe» desde cualquier tarjeta: guarda la receta con los filtros activos
+function addToReport(c){
+  const t=rptTpl(), sec=cusSection(t), F={};
+  Object.keys(state.filters).forEach(k=>{ if(state.filters[k].size)F[dimRef(k)]=[...state.filters[k]]; });
+  const n=sec.blocks.reduce((m,b)=>Math.max(m,parseInt(String(b.id).split('.').pop(),10)||0),0)+1, pre=(t.sections.indexOf(sec)+(t.sections[0]?.id==='hdr'?0:1));
+  sec.blocks.push({id:`${pre}.${n}`,title:cfgTitle(c),kind:'chart',on:true,note:'',custom:true,filters:F,
+    cfg:{dim:dimRef(c.dim),split:dimRef(c.split||''),measure:c.measure,type:c.type,top:c.top??10,cum:!!c.cum,pct:!!c.pct}});
+  rptSave(); toast(`Agregado al informe «${t.name}»: ${cfgTitle(c)}`);
+  if(state.view==='report')renderReportView();
+}
+function filtersLabel(F){ return Object.entries(F||{}).filter(([,v])=>v&&v.length).map(([k,v])=>`${state.dims[dimKey(k)]?.label||dimKey(k)||k} = ${v.join(', ')}`).join('; '); }
+function applyFilters(rows,F){
+  const m=Object.entries(F||{}).filter(([,v])=>v&&v.length).map(([k,v])=>[dimKey(k),new Set(v)]); if(!m.length)return rows;
+  return rows.filter(r=>m.every(([k,s])=>s.has(r[k]??NODATA)));
+}
+function rptProdList(){ const pK=nameOf('product'); return pK?topOf(applyPeriod(state.rows),pK,true):[]; }
+function rptProducts(){
+  const R=state.report, L=rptProdList().map(x=>x[0]);
+  if(!R.products)R.products=L.slice(0,5);
+  return L.filter(p=>R.products.includes(p));
+}
+function pseudoMap(){
+  const M=state.model, m=new Map();
+  if(M)[...M.patients.values()].sort((a,b)=>(a.cases[0].start||0)-(b.cases[0].start||0)||String(a.id).localeCompare(b.id)).forEach((p,i)=>m.set(p.id,'P'+String(i+1).padStart(2,'0')));
+  return id=>m.get(id)||id;
+}
+function blockDef(b){
+  if(b.def)return b.def;
+  if(b.kind==='chart'&&b.cfg){ const d=state.dims[dimKey(b.cfg.dim)]?.label||dimKey(b.cfg.dim)||b.cfg.dim, s=b.cfg.split&&(state.dims[dimKey(b.cfg.split)]?.label||dimKey(b.cfg.split));
+    return `${MEASURES[b.cfg.measure]||'Reacciones'} por ${String(d).toLowerCase()}${s?', desglosado por '+String(s).toLowerCase():''}${b.cfg.cum?', con acumulado histórico':''}.`; }
+  return '';
+}
+const caseKeysOf=rows=>{ const k=nameOf('case'), M=state.model, s=new Set(); if(!k||!M)return s; for(const r of rows){ const c=caseKey(r[k]); if(M.cases.has(c))s.add(c); } return s; };
+
+/* ---------- cálculo de cada bloque: {table, chart|svg, cap} o {empty} o {skip} ---------- */
+function computeBlock(b,ctx){
+  try{
+    switch(b.kind){
+      case 'kpis': return kpisRes(ctx);
+      case 'chart': return chartRes(b,ctx);
+      case 'crit': return critRes(ctx);
+      case 'timeline': return timelineRes(ctx);
+      case 'prodSummary': return prodSummaryRes(ctx);
+      case 'alluvial': return alluvialRes(ctx,b.title);
+      case 'profile': return profileRes(ctx,b.by);
+      case 'quality': return qualityRes(ctx);
+    }
+    return {empty:'Tipo de análisis no reconocido.'};
+  }catch(e){ console.error(e); return {empty:'Error al calcular: '+e.message}; }
+}
+function kpisRes(ctx){
+  if(!ctx.rows.length)return {empty:'Sin registros en el periodo.'};
+  const S=headerStats(ctx.rows,ctx.base);
+  return {table:{headers:['Indicador','n','%','Denominador'],rows:S.items.map(k=>[k.label,k.n,k.pct||'',k.d!=null?`${fmt(k.d)} ${k.unit}`:'']),note:'Casos sobre el total de casos y RAM sobre el total de RAM del periodo.'}};
+}
+function chartRes(b,ctx){
+  const cfg={id:'rpt',split:'',top:10,...b.cfg}; cfg.dim=dimKey(b.cfg.dim); cfg.split=dimKey(b.cfg.split||''); cfg.cumBase=ctx.base;
+  if(!cfg.dim||!state.dims[cfg.dim])return {empty:'La columna de este análisis no está en los datos cargados.'};
+  if(cfg.split&&!state.dims[cfg.split])cfg.split='';
+  if(cfg.measure==='reports'&&!hasCase())cfg.measure='reactions';
+  const data=aggregate(ctx.rows,cfg); if(!data||!data.labels.length)return {empty:'Sin datos en el periodo.'};
+  if(ctx.idOf&&cfg.dim===DC.patient)data.labels=data.labels.map(ctx.idOf);
+  return {table:dataTable(cfg,data),chart:{cfg,data},cap:[MEASURES[data.measureUsed],data.meta].filter(Boolean).join(' · ')};
+}
+function critRes(ctx){
+  const M=state.model; if(!M)return {empty:'Requiere la hoja de pacientes y versiones.'};
+  const cs=[...caseKeysOf(ctx.rows)].map(k=>M.cases.get(k)), data=critData(cs);
+  if(!data.labels.length)return {empty:'Ningún caso serio en el periodo.'};
+  const cfg={id:'rpt',dim:DC.crit,split:'',measure:'reports',type:'hbar',top:0}, T=dataTable(cfg,data);
+  T.headers[0]='Criterio de gravedad'; T.headers[1]='Casos'; T.note=`% sobre ${fmt(data.grand)} casos serios; un caso puede tener varios criterios`;
+  return {table:T,chart:{cfg,data},cap:data.meta};
+}
+function timelineRes(ctx){
+  const M=state.model; if(!M)return {empty:'Requiere la hoja de pacientes y versiones.'};
+  const keys=caseKeysOf(ctx.rows), id=ctx.idOf||(x=>x);
+  const pats=[...M.patients.values()].filter(p=>p.cases.length>1&&p.cases.some(c=>keys.has(c.key)))
+    .sort((a,b)=>b.cases.length-a.cases.length||(a.cases[0].start||0)-(b.cases[0].start||0));
+  if(!pats.length)return {empty:'Ningún paciente con más de un caso en el periodo.'};
+  const T={headers:['Paciente','Casos del paciente','Casos en el periodo','Códigos de caso','Primera notificación','Último seguimiento','Casos serios','Desenlace del último caso'],
+    rows:pats.map(p=>{ const l=p.cases[p.cases.length-1]; return [id(p.id)+(p.probable?' *':''),p.cases.length,p.cases.filter(c=>keys.has(c.key)).length,p.cases.map(c=>c.code).join('; '),
+      fmtDate(p.cases[0].start),fmtDate(l.end),p.cases.filter(c=>c.serious).length,l.outcome?tidy(l.outcome):NODATA]; }),
+    note:`${fmt(pats.length)} pacientes con más de un caso; se listan todos sus casos, también los de fuera del periodo. * vínculo de paciente probable.`};
+  return {table:T,svg:tlSvg(pats,keys,1100,ctx.idOf),cap:'Cada punto es un caso (color = desenlace final; anillo rojo = serio); la barra llega a su último seguimiento.'};
+}
+function listedSplit(rows,lK){ let si=0,no=0,ot=0; for(const r of rows){ const v=r[lK]; if(isYes(v))si++; else if(v!=null&&/^no$/i.test(v))no++; else ot++; } return [si,no,ot]; }
+function prodSummaryRes(ctx){
+  const pr=ctx.rows, all=ctx.all; if(!pr.length)return {empty:'Sin registros del producto en el periodo.'};
+  const rep=repCount(pr), allRep=repCount(all), R=[], add=(l,n,d,dl)=>R.push([l,n,d?pct1(n,d):'',d?`${fmt(d)} ${dl}`:'']);
+  const sK=nameOf('seriousness'), sv=labelMatch('seriousness',/^serio$/i), lK=nameOf('listed'), sevK=nameOf('severity')||(state.model?DC.sev:null), qK=qualityKey(), nK=ncKey();
+  add('Reportes únicos (casos)',rep,allRep,'casos del periodo, todos los productos');
+  add('Reacciones adversas (RAM)',pr.length,all.length,'RAM del periodo, todos los productos');
+  if(sK&&sv){ const ns=repCount(pr,r=>r[sK]===sv); add('Casos serios',ns,rep,'casos del producto'); add('Casos no serios',rep-ns,rep,'casos del producto'); add('RAM serias',pr.filter(r=>r[sK]===sv).length,pr.length,'RAM del producto'); }
+  if(lK){ const [si,no,ot]=listedSplit(pr,lK); add('RAM listadas',si,pr.length,'RAM del producto'); add('RAM no listadas',no,pr.length,'RAM del producto'); if(ot)add('RAM no aplica / sin dato',ot,pr.length,'RAM del producto'); }
+  if(sevK)add('Casos graves',repCount(pr,r=>/^grave$/i.test(String(r[sevK]||''))),rep,'casos del producto');
+  if(qK)add('Casos con sospecha de problema de calidad',repCount(pr,r=>isYes(r[qK])),rep,'casos del producto');
+  if(nK){ const ns=[...new Set(pr.map(r=>r[nK]).filter(Boolean))]; R.push(['Nombres comerciales notificados',ns.length,'',ns.join('; ')]); }
+  return {table:{headers:['Indicador','n','%','Denominador'],rows:R,note:'Casos sobre casos y RAM sobre RAM.'}};
+}
+function alluvialRes(ctx,title){
+  const pK=nameOf('product'), sK=nameOf('soc'); if(!pK||!sK)return {empty:'Faltan las columnas de producto o SOC.'};
+  const rows=ctx.rows.filter(r=>r[sK]!=null); if(!rows.length)return {empty:'Sin RAM con SOC en el periodo.'};
+  const prev=state.alv; let svg;
+  state.alv={...prev,third:'',measure:'reactions',mode:'abs',top:0,minSoc:0,order:'volume',color:'soc',pad:8,sel:null};
+  try{ const M=alvModel(rows), Lo=alvLayout(M,1000); svg=alvSvg(M,Lo,title); } finally{ state.alv=prev; }
+  const srK=nameOf('seriousness'), sv=labelMatch('seriousness',/^serio$/i), lK=nameOf('listed'), cK=nameOf('case'), g=new Map();
+  for(const r of rows){ let e=g.get(r[sK]); if(!e)g.set(r[sK],e={n:0,ser:0,nol:0,c:new Set()}); e.n++; if(srK&&r[srK]===sv)e.ser++; if(lK&&/^no$/i.test(String(r[lK]??'')))e.nol++; if(cK&&r[cK]!=null)e.c.add(r[cK]); }
+  const T={headers:['SOC MedDRA','RAM','% de las RAM del producto'].concat(srK?['RAM serias']:[],lK?['RAM no listadas']:[],cK?['Casos']:[]),
+    rows:[...g].sort((a,b)=>b[1].n-a[1].n).map(([s,e])=>[s,e.n,pct1(e.n,rows.length)].concat(srK?[e.ser]:[],lK?[e.nol]:[],cK?[e.c.size]:[])),
+    note:`% sobre ${fmt(rows.length)} RAM del producto con SOC.`};
+  return {table:T,svg,cap:`${fmt(rows.length)} RAM · ${fmt(g.size)} SOC · altura proporcional al número de RAM`};
+}
+function profileRes(ctx,by){
+  const sK=nameOf('soc'), rK=nameOf('reaction'), bK=nameOf(by);
+  if(!sK||!rK)return {empty:'Faltan las columnas de SOC o de reacción.'}; if(!bK)return {empty:'La columna de '+(by==='listed'?'listado':'seriedad')+' no está en los datos.'};
+  const rows=ctx.rows.filter(r=>r[sK]!=null&&r[rK]!=null); if(!rows.length)return {empty:'Sin RAM en el periodo.'};
+  const sv=labelMatch('seriousness',/^serio$/i);
+  const cls=by==='listed'?r=>isYes(r[bK])?0:r[bK]!=null&&/^no$/i.test(r[bK])?1:2:r=>r[bK]===sv?0:r[bK]!=null?1:2;
+  const names=by==='listed'?['Listadas','No listadas','No aplica / sin dato']:['Serias','No serias','Sin dato'];
+  const g=new Map(), tot=[0,0,0];
+  for(const r of rows){ const k=cls(r); tot[k]++; let s=g.get(r[sK]); if(!s)g.set(r[sK],s={n:0,c:[0,0,0],pt:new Map()}); s.n++; s.c[k]++;
+    let p=s.pt.get(r[rK]); if(!p)s.pt.set(r[rK],p={n:0,c:[0,0,0]}); p.n++; p.c[k]++; }
+  const use=[0,1].concat(tot[2]?[2]:[]), T={headers:['SOC MedDRA','PT (reacción adversa)','RAM','% de las RAM del producto'].concat(use.map(i=>names[i])),rows:[],
+    note:`% sobre ${fmt(rows.length)} RAM del producto. Las filas «Total SOC» suman los PT de cada SOC.`};
+  for(const [s,e] of [...g].sort((a,b)=>b[1].n-a[1].n)){
+    T.rows.push([s,'Total SOC',e.n,pct1(e.n,rows.length)].concat(use.map(i=>e.c[i])));
+    for(const [p,x] of [...e.pt].sort((a,b)=>b[1].n-a[1].n||String(a[0]).localeCompare(b[0]))) T.rows.push([s,p,x.n,pct1(x.n,rows.length)].concat(use.map(i=>x.c[i])));
+  }
+  T.rows.push(['Total','',rows.length,'100.0%'].concat(use.map(i=>tot[i])));
+  return {table:T};
+}
+function qualityRes(ctx){
+  const qK=qualityKey(); if(!qK)return {skip:'No hay columna de sospecha de problema de calidad.'};
+  const pr=ctx.rows, q=pr.filter(r=>isYes(r[qK])); if(!q.length)return {skip:'Sin casos con sospecha de problema de calidad en el periodo.'};
+  const cK=nameOf('case'), cols=[[cK,'Caso'],[ncKey(),'Nombre comercial'],[nameOf('reaction'),'Reacción adversa'],[nameOf('soc'),'SOC'],[nameOf('seriousness'),'Seriedad'],[nameOf('listed'),'Listado'],[nameOf('causality'),'Causalidad']].filter(x=>x[0]);
+  const nq=repCount(q), rep=repCount(pr);
+  return {table:{headers:cols.map(c=>c[1]),rows:q.map(r=>cols.map(([k])=>r[k]??NODATA)),
+    note:`${fmt(nq)} de ${fmt(rep)} casos del producto (${pct1(nq,rep)}) · ${fmt(q.length)} de ${fmt(pr.length)} RAM (${pct1(q.length,pr.length)}).`}};
+}
+
+/* ---------- recorrido de la plantilla ---------- */
+function rptCompute(){
+  const t=rptTpl(), base=state.rows, rows=applyPeriod(base), pK=nameOf('product'), prods=rptProducts(), idOf=state.report.pseudo?pseudoMap():null, out=[];
+  for(const s of t.sections){
+    if(s.perProduct){
+      if(!pK)continue;
+      for(const p of prods){ const pr=rows.filter(r=>r[pK]===p), pb=base.filter(r=>r[pK]===p);
+        for(const b of s.blocks) if(b.on) out.push({s,b,product:p,res:computeBlock(b,{rows:pr,base:pb,all:rows,idOf})}); }
+    } else for(const b of s.blocks) if(b.on){ const F=b.filters; out.push({s,b,res:computeBlock(b,{rows:applyFilters(rows,F),base:applyFilters(base,F),all:rows,idOf})}); }
+  }
+  return {t,rows,prods,out};
+}
+const slug=(s,n=48)=>{ const t=norm(s).replace(/ /g,'_'); return (t.length>n?t.slice(0,n).replace(/_[^_]*$/,''):t)||'x'; };
+function fileId(it){ return [String(it.b.id).replace(/[^0-9a-z.]/gi,''),it.product?slug(it.product,26):'',slug(it.b.title,56)].filter(Boolean).join('_'); }
+function scopeLabel(it){
+  return [`Periodo: ${periodActive()?periodLabel():'toda la base'}`,it.product?`Producto: ${it.product}`:'',it.b.filters&&filtersLabel(it.b.filters)?`Filtros: ${filtersLabel(it.b.filters)}`:''].filter(Boolean).join(' · ');
+}
+
+/* ---------- formatos de salida ---------- */
+const csvCell=v=>{ if(v==null)return ''; const s=String(v); return /[",\n\r;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
+const toCsv=T=>'﻿'+[T.headers].concat(T.rows).map(r=>r.map(csvCell).join(',')).join('\r\n')+'\r\n';
+const mdCell=v=>String(v??'').replace(/\|/g,'\\|').replace(/\r?\n/g,' ');
+function toMd(T){
+  return '| '+T.headers.map(mdCell).join(' | ')+' |\n|'+T.headers.map((h,i)=>i&&T.rows.every(r=>r[i]==null||r[i]===''||typeof r[i]==='number'||/^[\d.,]+%?$/.test(r[i]))?' ---: ':' --- ').join('|')+'|\n'+
+    T.rows.map(r=>'| '+r.map(v=>mdCell(typeof v==='number'?fmt(v):v)).join(' | ')+' |').join('\n')+'\n';
+}
+const enc=s=>new TextEncoder().encode(s);
+const blobBytes=b=>b.arrayBuffer().then(a=>new Uint8Array(a));
+// Compone el PNG final: fondo blanco, título y subtítulo sobre la imagen (src a escala 2)
+function composePng(src,title,sub){
+  const S=2, pad=22*S, th=(sub?50:30)*S, cv=document.createElement('canvas'); cv.width=src.width+pad*2; cv.height=src.height+pad*2+th;
+  const x=cv.getContext('2d'), F='Inter,"Segoe UI",Roboto,system-ui,sans-serif'; x.fillStyle='#ffffff'; x.fillRect(0,0,cv.width,cv.height);
+  x.fillStyle=css('--ink'); x.font=`600 ${17*S}px ${F}`; x.fillText(title,pad,pad+16*S);
+  if(sub){ x.fillStyle=css('--muted'); x.font=`400 ${12.5*S}px ${F}`; x.fillText(sub,pad,pad+38*S); }
+  x.drawImage(src,pad,pad+th);
+  return new Promise(res=>cv.toBlob(b=>res(blobBytes(b)),'image/png'));
+}
+async function chartPng(r,title){
+  const {cfg,data}=r.chart, n=data.labels.length, W=1000, H=cfg.type==='hbar'?Math.max(300,80+n*30):cfg.type==='donut'?340:400;
+  const host=document.createElement('div'); host.style.cssText=`position:fixed;left:-30000px;top:0;width:${W}px;height:${H}px`;
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H; cv.style.width=W+'px'; cv.style.height=H+'px'; host.appendChild(cv); document.body.appendChild(host);
+  let ch; try{ ch=buildChart(cv,{...cfg,_export:true},data); return await composePng(cv,title,r.cap); } finally{ ch?.destroy(); host.remove(); }
+}
+function svgPng(svg,title,sub){
+  const w=+(svg.match(/width="([\d.]+)"/)||[])[1]||1000, h=+(svg.match(/height="([\d.]+)"/)||[])[1]||600;
+  return new Promise((res,rej)=>{ const img=new Image();
+    img.onload=()=>{ const cv=document.createElement('canvas'); cv.width=w*2; cv.height=h*2; const x=cv.getContext('2d'); x.fillStyle='#ffffff'; x.fillRect(0,0,cv.width,cv.height); x.drawImage(img,0,0,cv.width,cv.height); composePng(cv,title,sub).then(res); };
+    img.onerror=()=>rej(new Error('No se pudo dibujar el SVG')); img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); });
+}
+// ZIP propio (deflate nativo del navegador si existe; si no, sin compresión)
+const CRC_T=(()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(u){ let c=0xFFFFFFFF; for(let i=0;i<u.length;i++)c=CRC_T[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+async function deflateRaw(u){
+  if(typeof CompressionStream==='undefined')return null;
+  try{ const cs=new CompressionStream('deflate-raw'); const out=new Response(new Blob([u]).stream().pipeThrough(cs)).arrayBuffer(); return new Uint8Array(await out); }catch(e){ return null; }
+}
+async function zipBytes(files){
+  const parts=[], cen=[], d=new Date(), dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)), dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate());
+  let off=0;
+  for(const f of files){
+    const name=enc(f.path), raw=f.data, crc=crc32(raw), z=/\.png$/i.test(f.path)?null:await deflateRaw(raw), use=z&&z.length<raw.length, data=use?z:raw, m=use?8:0;
+    const h=new DataView(new ArrayBuffer(30)); h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,m,true); h.setUint16(10,dt,true); h.setUint16(12,dd,true);
+    h.setUint32(14,crc,true); h.setUint32(18,data.length,true); h.setUint32(22,raw.length,true); h.setUint16(26,name.length,true);
+    const c=new DataView(new ArrayBuffer(46)); c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,m,true); c.setUint16(12,dt,true); c.setUint16(14,dd,true);
+    c.setUint32(16,crc,true); c.setUint32(20,data.length,true); c.setUint32(24,raw.length,true); c.setUint16(28,name.length,true); c.setUint32(42,off,true);
+    parts.push(new Uint8Array(h.buffer),name,data); cen.push(new Uint8Array(c.buffer),name); off+=30+name.length+data.length;
+  }
+  const csz=cen.reduce((a,x)=>a+x.length,0), e=new DataView(new ArrayBuffer(22)); e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,csz,true); e.setUint32(16,off,true);
+  const all=parts.concat(cen,[new Uint8Array(e.buffer)]), out=new Uint8Array(off+csz+22); let p=0; for(const x of all){ out.set(x,p); p+=x.length; } return out;
+}
+function instructionsMd(C,meta){
+  const lines=[`# Instrucciones para el LLM: informe de tendencias`,'',`- Plantilla: ${C.t.name}`,`- Periodo: ${meta.periodo.etiqueta}`,`- Productos analizados: ${C.prods.join('; ')||'ninguno'}`,'',
+    '## Archivos del paquete','- `01_DATOS.md`: indicadores, definiciones y tablas de cada análisis. Es la fuente de las cifras.','- `datos/*.csv`: las mismas tablas en CSV (UTF-8, separador coma).',
+    '- `imagenes/*.png` y `*.svg`: gráficos para insertar en el informe. Solo se adjuntan; no se leen cifras de ellos.','- `manifest.json`: metadatos (plantilla, periodo, productos, filtros, archivo fuente y lista de bloques).','',
+    '## Estructura del informe','1. Encabezado: periodo, producto(s) y tabla de indicadores (apartado 0 de 01_DATOS.md).'];
+  for(const s of C.t.sections){ const on=s.blocks.filter(b=>b.on); if(!on.length||s.id==='hdr')continue;
+    lines.push(`- **${s.title}**${s.perProduct?' (un subapartado por cada producto: '+(C.prods.join('; ')||'—')+')':''}`);
+    on.forEach(b=>lines.push(`  - ${b.id} ${b.title}`)); }
+  lines.push('- Discusión','- Conclusiones','','## Reglas',C.t.instructions||STD_INSTR,'');
+  return lines.join('\n');
+}
+function datosMd(C,meta,items){
+  const L=[`# Datos del informe de tendencias`,'',`- Plantilla: ${C.t.name}`,`- Periodo de análisis: ${meta.periodo.etiqueta}`,`- Generado: ${meta.generado}`,`- Archivo fuente: ${meta.fuente}`,
+    `- Productos analizados (sección por producto): ${C.prods.join('; ')||'ninguno'}`,`- Seudonimización de pacientes: ${meta.seudonimizacion?'sí (P01, P02…)':'no'}`,
+    `- Alcance: los análisis estándar usan toda la base dentro del periodo (sin los filtros del panel); los personalizados indican sus filtros.`,'','## Definiciones',
+    ...RPT_DEFS.map(([k,v])=>`- **${k}:** ${v}`),''];
+  let sec=null, prod=null;
+  for(const it of items){
+    if(it.s!==sec){ sec=it.s; prod=null; L.push(`## ${sec.title}`,''); }
+    if(it.product&&it.product!==prod){ prod=it.product; L.push(`### Producto: ${prod}`,''); }
+    L.push(`${it.product?'####':'###'} ${it.b.id} ${it.b.title}${it.product?' — '+it.product:''}`,'');
+    const d=blockDef(it.b); if(d)L.push(`**Definición:** ${d}`,'');
+    L.push(`**Alcance:** ${scopeLabel(it)}`,'');
+    const r=it.res;
+    if(r.skip)L.push(`_No aplica: ${r.skip}_`,'');
+    else if(r.empty)L.push(`_Sin datos: ${r.empty}_`,'');
+    else { if(r.cap)L.push(`_${r.cap}_`,''); L.push(toMd(r.table)); if(r.table.note)L.push(`_${r.table.note}_`,'');
+      L.push(`- CSV: \`datos/${it.fid}.csv\``); if(it.img)L.push(`- Imagen para adjuntar: \`imagenes/${it.fid}.png\``+(it.svg?` (también \`imagenes/${it.fid}.svg\`)`:'')); L.push(''); }
+    if(it.b.note&&it.b.note.trim())L.push(`> **Nota para la redacción:** ${it.b.note.trim().replace(/\n/g,'\n> ')}`,'');
+  }
+  return L.join('\n');
+}
+async function rptExport(){
+  if(!state.rows.length){ toast('Carga datos antes de generar el paquete'); return; }
+  busy(true,'Generando paquete del informe…');
+  const root=document.documentElement, prevTheme=root.dataset.theme;
+  try{
+    root.dataset.theme='light'; state.colorCache={}; await new Promise(r=>setTimeout(r,40));
+    const C=rptCompute(), files=[], used=new Set(), now=new Date();
+    const meta={plantilla:C.t.name,generado:now.toISOString().slice(0,16).replace('T',' '),fuente:state.source.demo?'Datos de prueba':state.source.name,
+      periodo:{desde:state.period?.from||periodValues()[0]||null,hasta:state.period?.to||periodValues().slice(-1)[0]||null,etiqueta:periodActive()?periodLabel():'Toda la base ('+periodLabel({})+')'},
+      productos:C.prods,seudonimizacion:!!state.report.pseudo,definiciones:Object.fromEntries(RPT_DEFS),bloques:[]};
+    const items=C.out.filter(it=>!it.res.skip);
+    for(const it of items){
+      let f=fileId(it), i=2; while(used.has(f))f=fileId(it)+'_'+(i++); used.add(f); it.fid=f; const r=it.res;
+      if(r.table&&!r.empty) files.push({path:`datos/${f}.csv`,data:enc(toCsv(r.table))});
+      const title=`${it.b.id} ${it.b.title}${it.product?' — '+it.product:''}`;
+      if(r.chart&&!r.empty){ busy(true,'Dibujando '+it.b.id+'…'); files.push({path:`imagenes/${f}.png`,data:await chartPng(r,title)}); it.img=true; }
+      else if(r.svg&&!r.empty){ busy(true,'Dibujando '+it.b.id+'…'); files.push({path:`imagenes/${f}.png`,data:await svgPng(r.svg,title,r.cap)}); it.img=true;
+        if(state.report.svg){ files.push({path:`imagenes/${f}.svg`,data:enc(r.svg)}); it.svg=true; } }
+    }
+    for(const it of C.out) meta.bloques.push({id:it.b.id,titulo:it.b.title,tipo:it.b.kind,seccion:it.s.title,producto:it.product||null,filtros:it.b.filters&&filtersLabel(it.b.filters)||null,
+      nota:it.b.note||null,estado:it.res.skip?'no aplica':it.res.empty?'sin datos':'ok',motivo:it.res.skip||it.res.empty||null,
+      csv:it.fid&&it.res.table&&!it.res.empty?`datos/${it.fid}.csv`:null,imagen:it.img?`imagenes/${it.fid}.png`:null});
+    files.unshift({path:'00_INSTRUCCIONES_LLM.md',data:enc(instructionsMd(C,meta))},{path:'01_DATOS.md',data:enc(datosMd(C,meta,items))});
+    files.push({path:'manifest.json',data:enc(JSON.stringify({...meta,plantilla_def:C.t},null,2))});
+    const out=await zipBytes(files), name=`Informe_${slug(C.t.name)}_${slug(meta.periodo.etiqueta)}.zip`;
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([out],{type:'application/zip'})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    state._lastZip={name,files:files.map(f=>f.path),bytes:out.length};
+    toast(`Paquete generado: ${name} (${files.length} archivos)`);
+  } catch(e){ console.error(e); toast('No se pudo generar el paquete: '+e.message); }
+  finally{ if(prevTheme)root.dataset.theme=prevTheme; else delete root.dataset.theme; state.colorCache={}; busy(false); }
+}
+
+/* ---------- pestaña «Preparar informe» ---------- */
+function rptFindBlock(sid,bid){ const t=rptTpl(), s=t.sections.find(x=>x.id===sid); return s?[s,s.blocks.find(b=>b.id===bid)]:[null,null]; }
+function renderReportView(){
+  const t=rptTpl(), R=state.report;
+  $('#rpt-tpl').innerHTML=R.tpls.map(x=>`<option value="${esc(x.id)}"${x.id===t.id?' selected':''}>${esc(x.name)}</option>`).join('');
+  $('#rpt-name').value=t.name; $('#rpt-del').disabled=R.tpls.length<2;
+  $('#rpt-from').innerHTML=$('#per-from').innerHTML; $('#rpt-from').value=state.period?.from||'';
+  $('#rpt-to').innerHTML=$('#per-to').innerHTML; $('#rpt-to').value=state.period?.to||'';
+  $('#rpt-per').textContent=periodActive()?`Periodo activo: ${periodLabel()} (el mismo del panel). El acumulado histórico cuenta desde el primer registro.`:'Sin periodo: se analiza toda la base.';
+  const prods=rptProducts(), L=rptProdList();
+  const typeSel=b=>`<select data-a="type" aria-label="Tipo de gráfico">${Object.entries(typeName).map(([k,v])=>`<option value="${k}"${k===b.cfg.type?' selected':''}>${v}</option>`).join('')}</select>`;
+  const topSel=b=>`<select data-a="top" aria-label="Categorías">${[[5,'Top 5'],[10,'Top 10'],[15,'Top 15'],[20,'Top 20'],[0,'Todas']].map(([v,l])=>`<option value="${v}"${+b.cfg.top===v?' selected':''}>${l}</option>`).join('')}</select>`;
+  const meaSel=b=>hasCase()?`<select data-a="measure" aria-label="Medida">${Object.entries(MEASURES).map(([k,v])=>`<option value="${k}"${k===b.cfg.measure?' selected':''}>${v}</option>`).join('')}</select>`:'';
+  const blk=(s,b,i)=>`<div class="rpt-blk${b.on?'':' off'}" data-s="${esc(s.id)}" data-b="${esc(b.id)}">
+    <input type="checkbox" data-a="on"${b.on?' checked':''} aria-label="Incluir ${esc(b.title)}">
+    <b class="rpt-id">${esc(b.id)}</b>
+    <input class="rpt-title" data-a="title" value="${esc(b.title)}" aria-label="Título del análisis">
+    <span class="rpt-kind">${esc(KIND_NAME[b.kind]||b.kind)}</span>
+    <span class="rpt-acts">${b.kind==='chart'&&b.cfg?meaSel(b)+typeSel(b)+topSel(b):''}
+      <button data-a="up" title="Subir" aria-label="Subir"${i?'':' disabled'}>↑</button><button data-a="down" title="Bajar" aria-label="Bajar"${i<s.blocks.length-1?'':' disabled'}>↓</button>
+      <button data-a="note" aria-pressed="${!!(b.note&&b.note.trim())}" title="Nota para el LLM">Nota</button>${b.custom?'<button data-a="del" title="Quitar del informe">Quitar</button>':''}</span>
+    <div class="rpt-def">${esc(blockDef(b))}${b.filters&&filtersLabel(b.filters)?` <em>Filtros: ${esc(filtersLabel(b.filters))}</em>`:''}</div>
+    <textarea data-a="notetxt" class="${b.note&&b.note.trim()?'':'hide'}" rows="2" placeholder="Nota para el LLM sobre este apartado (opcional)">${esc(b.note||'')}</textarea></div>`;
+  $('#rpt-content').innerHTML=t.sections.map(s=>`<div class="rpt-sec" data-s="${esc(s.id)}">
+    <div class="rpt-sec-h"><h4>${esc(s.title)}</h4>${s.perProduct?'<span class="cap">Los análisis se repiten para cada producto marcado</span>':''}${s.id==='cus'?'<button class="btn btn-sm" data-a="addc">+ Agregar análisis</button>':''}</div>
+    ${s.perProduct?`<div class="rpt-prods"><div class="rpt-prods-h"><span class="cap">Productos (principio activo) · ${fmt(prods.length)} de ${fmt(L.length)} marcados</span>
+      <button class="btn btn-sm" data-a="p-top">Top 5</button><button class="btn btn-sm" data-a="p-all">Todos</button><button class="btn btn-sm" data-a="p-none">Ninguno</button></div>
+      <div class="rpt-pchips">${L.map(([p,n])=>`<button class="rpt-pchip" data-p="${esc(p)}" aria-pressed="${prods.includes(p)}">${esc(p)}<em>${fmt(n)}</em></button>`).join('')||'<span class="cap">Sin productos en el periodo.</span>'}</div></div>`:''}
+    ${s.blocks.length?s.blocks.map((b,i)=>blk(s,b,i)).join(''):'<p class="cap rpt-none">Sin análisis personalizados. Usa «Agregar al informe» en cualquier tarjeta del panel o «+ Agregar análisis» (Constructor de gráficos).</p>'}</div>`).join('');
+  $('#rpt-instr').value=t.instructions||'';
+  $('#rpt-pseudo').checked=!!R.pseudo; $('#rpt-svg').checked=!!R.svg;
+  rptPreview();
+}
+function rptPreview(){
+  const box=$('#rpt-preview'); if(!state.rows.length){ box.innerHTML='<p class="cap">Sin datos cargados.</p>'; return; }
+  const C=rptCompute(), ok=C.out.filter(x=>!x.res.empty&&!x.res.skip).length, emp=C.out.filter(x=>x.res.empty), sk=C.out.filter(x=>x.res.skip);
+  const mini=T=>'<div class="tbl rpt-mini"><table><thead><tr>'+T.headers.map((h,i)=>`<th${i?' class="n"':''}>${esc(h)}</th>`).join('')+'</tr></thead><tbody>'+
+    T.rows.slice(0,40).map(r=>'<tr>'+r.map((v,i)=>i?`<td class="n">${typeof v==='number'?fmt(v):esc(v)}</td>`:`<td>${esc(v)}</td>`).join('')+'</tr>').join('')+'</tbody></table>'+(T.rows.length>40?`<p class="tbl-note">… ${fmt(T.rows.length-40)} filas más en el CSV</p>`:'')+(T.note?`<p class="tbl-note">${esc(T.note)}</p>`:'')+'</div>';
+  const st=r=>r.skip?'<span class="rpt-st na">No aplica</span>':r.empty?'<span class="rpt-st warn">Sin datos</span>':`<span class="rpt-st ok">${fmt(r.table.rows.length)} filas${r.chart||r.svg?' · imagen':''}</span>`;
+  box.innerHTML=`<p class="rpt-sum"><b>${fmt(C.out.length)}</b> bloques · <b>${fmt(ok)}</b> con datos${emp.length?` · <b class="w">${fmt(emp.length)}</b> sin datos`:''}${sk.length?` · ${fmt(sk.length)} no aplican (se omiten)`:''} · ${fmt(C.prods.length)} productos · periodo ${esc(periodActive()?periodLabel():'toda la base')}</p>`+
+    C.out.map(it=>`<details class="rpt-pv"><summary><b>${esc(it.b.id)}</b> ${esc(it.b.title)}${it.product?` <em>— ${esc(it.product)}</em>`:''} ${st(it.res)}</summary>${it.res.table&&!it.res.empty?mini(it.res.table):`<p class="cap">${esc(it.res.skip||it.res.empty)}</p>`}</details>`).join('');
+}
+function bindReport(){
+  const save=()=>{ rptSave(); };
+  $('#rpt-tpl').onchange=e=>{ state.report.cur=e.target.value; save(); renderReportView(); };
+  $('#rpt-name').onchange=e=>{ const t=rptTpl(); t.name=e.target.value.trim()||t.name; save(); renderReportView(); };
+  $('#rpt-dup').onclick=()=>{ const t=JSON.parse(JSON.stringify(rptTpl())); t.id='t'+Date.now().toString(36); t.name=t.name+' (copia)'; state.report.tpls.push(t); state.report.cur=t.id; save(); renderReportView(); toast('Plantilla duplicada'); };
+  $('#rpt-del').onclick=()=>{ const R=state.report; if(R.tpls.length<2)return; const t=rptTpl(); R.tpls=R.tpls.filter(x=>x!==t); R.cur=R.tpls[0].id; save(); renderReportView(); toast(`Plantilla «${t.name}» eliminada`); };
+  $('#rpt-reset').onclick=()=>{ const R=state.report, t=rptTpl(), f=stdTemplate(); f.id=t.id; f.name=t.id==='std'?f.name:t.name; f.sections.find(s=>s.id==='cus').blocks=cusSection(t).blocks;
+    R.tpls[R.tpls.indexOf(t)]=f; save(); renderReportView(); toast('Plantilla restablecida al estándar (se conservan los análisis personalizados)'); };
+  $('#rpt-exp').onclick=()=>{ const t=rptTpl(), a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(t,null,2)],{type:'application/json'})); a.download=`plantilla_${slug(t.name)}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); };
+  $('#rpt-imp').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f)return;
+    try{ const t=JSON.parse(await f.text()); if(!t||!Array.isArray(t.sections))throw new Error('no es una plantilla');
+      const R=state.report; t.name=t.name||f.name.replace(/\.json$/i,''); if(!t.id||R.tpls.some(x=>x.id===t.id))t.id='t'+Date.now().toString(36);
+      R.tpls.push(t); R.cur=t.id; save(); renderReportView(); toast(`Plantilla «${t.name}» importada`); }
+    catch(err){ toast('El archivo no es una plantilla válida: '+err.message); } };
+  $('#rpt-from').onchange=e=>{ setPeriod(e.target.value,state.period?.to); renderReportView(); };
+  $('#rpt-to').onchange=e=>{ setPeriod(state.period?.from,e.target.value); renderReportView(); };
+  $('#rpt-instr').onchange=e=>{ rptTpl().instructions=e.target.value; save(); };
+  $('#rpt-pseudo').onchange=e=>{ state.report.pseudo=e.target.checked; rptPreview(); };
+  $('#rpt-svg').onchange=e=>{ state.report.svg=e.target.checked; };
+  $('#rpt-refresh').onclick=rptPreview;
+  $('#rpt-go').onclick=rptExport;
+  const C=$('#rpt-content');
+  C.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-a],.rpt-pchip'); if(!b)return;
+    const R=state.report, a=b.dataset.a;
+    if(b.classList.contains('rpt-pchip')){ const p=b.dataset.p, cur=rptProducts(); R.products=cur.includes(p)?cur.filter(x=>x!==p):cur.concat(p); renderReportView(); return; }
+    if(a==='p-top'){ R.products=rptProdList().slice(0,5).map(x=>x[0]); renderReportView(); return; }
+    if(a==='p-all'){ R.products=rptProdList().map(x=>x[0]); renderReportView(); return; }
+    if(a==='p-none'){ R.products=[]; renderReportView(); return; }
+    if(a==='addc'){ setView('builder'); toast('Configura el gráfico y pulsa «Agregar al informe» en la tarjeta'); return; }
+    const row=b.closest('.rpt-blk'); if(!row)return; const [s,blk]=rptFindBlock(row.dataset.s,row.dataset.b); if(!blk)return; const i=s.blocks.indexOf(blk);
+    if(a==='up'&&i>0){ s.blocks.splice(i,1); s.blocks.splice(i-1,0,blk); }
+    else if(a==='down'&&i<s.blocks.length-1){ s.blocks.splice(i,1); s.blocks.splice(i+1,0,blk); }
+    else if(a==='del'){ s.blocks.splice(i,1); }
+    else if(a==='note'){ const ta=$('textarea',row); ta.classList.toggle('hide'); if(!ta.classList.contains('hide'))ta.focus(); return; }
+    save(); renderReportView();
+  });
+  C.addEventListener('change',e=>{
+    const el=e.target, row=el.closest('.rpt-blk'); if(!row)return; const [,blk]=rptFindBlock(row.dataset.s,row.dataset.b); if(!blk)return; const a=el.dataset.a;
+    if(a==='on')blk.on=el.checked; else if(a==='title')blk.title=el.value.trim()||blk.title; else if(a==='notetxt')blk.note=el.value;
+    else if(a==='type'){ blk.cfg.type=el.value; if(blk.cfg.cum&&el.value!=='bar'&&el.value!=='line')blk.cfg.cum=false; }
+    else if(a==='top')blk.cfg.top=+el.value; else if(a==='measure')blk.cfg.measure=el.value;
+    save(); if(a==='notetxt'){ $('button[data-a="note"]',row).setAttribute('aria-pressed',!!el.value.trim()); return; } renderReportView();
+  });
+}
+
 function setView(v){
   state.view=v; $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.view===v));
-  ['panel','product','alluvial','meddra','builder','table'].forEach(x=>$('#view-'+x)?.classList.toggle('hide',x!==v));
+  ['panel','product','alluvial','meddra','builder','report','table'].forEach(x=>$('#view-'+x)?.classList.toggle('hide',x!==v));
+  if(v==='report') renderReportView();
   if(v==='meddra') renderMeddraView();
   if(v==='product') renderProductView();
   if(v==='alluvial') renderAlluvialMacroView();
@@ -2547,6 +3214,9 @@ function setTheme(t){ document.documentElement.dataset.theme=t; try{localStorage
 $$('.tab').forEach(t=>t.onclick=()=>setView(t.dataset.view));
 $('#btn-theme').onclick=()=>setTheme(isDark()?'light':'dark');
 $('#btn-clear').onclick=clearFilters; $('#btn-clear2').onclick=clearFilters;
+$('#per-from').onchange=e=>setPeriod(e.target.value,state.period?.to);
+$('#per-to').onchange=e=>setPeriod(state.period?.from,e.target.value);
+$('#per-quick').onclick=e=>{ const b=e.target.closest('.chip'); if(b)setPeriod(b.dataset.f,b.dataset.t); };
 $('#btn-demo').onclick=()=>{loadDemo();toast('Datos de prueba cargados');};
 $('#btn-sample').onclick=downloadSample; $('#btn-csv').onclick=exportCsv;
 $('#file').onchange=e=>{const f=e.target.files[0]; if(f)loadFile(f); e.target.value='';};
@@ -2572,7 +3242,7 @@ $('.rail-mini').onclick=e=>{ const b=e.target.closest('[data-mini]'); if(!b)retu
 try{ if(localStorage.getItem('fv-rail')==='0')setRail(false,false); }catch(e){}
 try{const t=localStorage.getItem('fv-theme'); if(t)document.documentElement.dataset.theme=t;}catch(e){}
 
-bindBuilder(); bindAlluvial(); loadDemo();
+bindBuilder(); bindAlluvial(); bindReport(); loadDemo();
 })();
 </script>
 </body>
